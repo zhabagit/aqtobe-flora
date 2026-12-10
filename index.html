@@ -1,0 +1,2544 @@
+<!DOCTYPE html>
+<html lang="kk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STEPPE HERBARIUM · АҚТӨБЕ — Қызыл кітап & Ландшафт Атласы</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0E1512',
+            velvet: '#16211C',
+            velvetLight: '#1E2D26',
+            parchment: '#F4EFE6',
+            parchmentDark: '#E6DEC8',
+            terracotta: '#D48C56',
+            terracottaDark: '#B86E38',
+            brass: '#C8A96E',
+            sage: '#8FA696',
+            ink: '#18221D'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0E1512;
+      color: #F4EFE6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    /* Custom subtle grain & grid texture */
+    .herbarium-bg {
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(212, 140, 86, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(200, 169, 110, 0.07) 0%, transparent 40%),
+        linear-gradient(to right, rgba(200, 169, 110, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(200, 169, 110, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0E1512;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A3B33;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D48C56;
+    }
+    .card-hover {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 140, 86, 0.55);
+      box-shadow: 0 18px 38px -12px rgba(0, 0, 0, 0.65);
+    }
+  </style>
+</head>
+<body class="herbarium-bg antialiased selection:bg-terracotta selection:text-obsidian">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-parchment text-ink border border-brass px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm">
+      <span id="toast-icon" class="w-7 h-7 rounded-full bg-terracotta/20 text-terracottaDark flex items-center justify-center font-bold text-sm">✓</span>
+      <p id="toast-message" class="text-sm font-medium leading-snug"></p>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-brass/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Emblem -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-velvet border border-brass/40 flex items-center justify-center text-terracotta group-hover:border-terracotta transition-colors">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 22V8M12 8C12 5 9.5 2.5 6 3C6 6.5 8.5 9 12 8ZM12 8C12 5 14.5 2.5 18 3C18 6.5 15.5 9 12 8ZM12 14C9 14 6.5 12 6 9.5C9 9.5 11 11 12 14ZM12 14C15 14 17.5 12 18 9.5C15 9.5 13 11 12 14Z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-editorial text-xl sm:text-2xl font-bold tracking-wide text-parchment leading-none">
+              STEPPE HERBARIUM <span class="text-terracotta">· АҚТӨБЕ</span>
+            </div>
+            <div data-i18n="brandSub" class="text-[11px] uppercase tracking-[0.2em] text-sage mt-1">
+              Қызыл кітап & Ландшафт Атласы
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-parchment/80">
+          <a href="#catalog" data-i18n="navCatalog" class="hover:text-terracotta transition-colors">30 Сирек Өсімдік</a>
+          <a href="#constructor" data-i18n="navConstructor" class="hover:text-terracotta transition-colors">Ландшафт Конструкторы</a>
+          <a href="#calendar" data-i18n="navCalendar" class="hover:text-terracotta transition-colors">Гүлдеу Күнтізбесі</a>
+          <a href="#quiz" data-i18n="navQuiz" class="hover:text-terracotta transition-colors">Өзіңді Тексеру</a>
+        </nav>
+
+        <!-- Right Controls: Language Switcher & My Garden Drawer Trigger -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Language Switcher -->
+          <div class="inline-flex rounded-xl bg-velvet p-1 border border-brass/25" role="group" aria-label="Language switcher">
+            <button onclick="setLanguage('kk')" id="lang-kk" class="lang-btn px-2.5 py-1 text-xs font-semibold rounded-lg transition-all bg-terracotta text-obsidian">ҚАЗ</button>
+            <button onclick="setLanguage('ru')" id="lang-ru" class="lang-btn px-2.5 py-1 text-xs font-semibold rounded-lg transition-all text-sage hover:text-parchment">РУС</button>
+            <button onclick="setLanguage('en')" id="lang-en" class="lang-btn px-2.5 py-1 text-xs font-semibold rounded-lg transition-all text-sage hover:text-parchment">ENG</button>
+          </div>
+
+          <!-- My Herbarium Personalized Button -->
+          <button onclick="toggleGardenDrawer(true)" class="relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl bg-velvet hover:bg-velvetLight border border-brass/40 text-parchment text-xs sm:text-sm font-semibold transition-all">
+            <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+            <span data-i18n="myGardenBtn" class="hidden sm:inline">Менің Гербарийім</span>
+            <span id="garden-count-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-terracotta text-obsidian text-xs font-bold">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Quick Nav -->
+      <div class="flex lg:hidden items-center justify-between gap-2 pb-3 overflow-x-auto text-xs font-medium text-sage border-t border-brass/10 pt-2.5">
+        <a href="#catalog" data-i18n="navCatalog" class="whitespace-nowrap px-2.5 py-1 rounded-lg bg-velvet/70 hover:text-terracotta">30 Сирек Өсімдік</a>
+        <a href="#constructor" data-i18n="navConstructor" class="whitespace-nowrap px-2.5 py-1 rounded-lg bg-velvet/70 hover:text-terracotta">Конструктор</a>
+        <a href="#calendar" data-i18n="navCalendar" class="whitespace-nowrap px-2.5 py-1 rounded-lg bg-velvet/70 hover:text-terracotta">Күнтізбе</a>
+        <a href="#quiz" data-i18n="navQuiz" class="whitespace-nowrap px-2.5 py-1 rounded-lg bg-velvet/70 hover:text-terracotta">Тест</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden border-b border-brass/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Editorial Column -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-velvet border border-brass/35 text-brass text-xs font-semibold tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+            <span data-i18n="heroBadge">Ақтөбе облысының эндемиктері мен реликтілері • ҚР Қызыл кітабы</span>
+          </div>
+
+          <h1 data-i18n="heroTitle" class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold text-parchment leading-[1.08] tracking-tight">
+            Дала Мұрасын Заманауи Ландшафтқа Айналдыру
+          </h1>
+
+          <p data-i18n="heroSubtitle" class="text-base sm:text-lg text-sage leading-relaxed max-w-2xl">
+            Мұғалжар тауларынан Борлы үстірттер мен Ырғыз-Торғай алқаптарына дейінгі Ақтөбе өңірінің Қызыл кітабына енген 30 сирек өсімдіктің цифрлық гербарийі. Экологиялық тепе-теңдікті сақтай отырып, дербес ландшафт жобаңызды құрастырыңыз.
+          </p>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#catalog" class="px-6 py-3.5 rounded-2xl bg-terracotta hover:bg-terracottaDark text-obsidian font-bold text-sm transition-all shadow-lg shadow-terracotta/20 inline-flex items-center gap-2">
+              <span data-i18n="ctaAtlas">30 Өсімдік Атласы</span>
+              <span>→</span>
+            </a>
+            <a href="#constructor" class="px-6 py-3.5 rounded-2xl bg-velvet hover:bg-velvetLight text-parchment border border-brass/40 font-semibold text-sm transition-all inline-flex items-center gap-2">
+              <span data-i18n="ctaConstructor">Ландшафт Конструкторы</span>
+            </a>
+            <a href="#quiz" class="px-5 py-3.5 rounded-2xl text-brass hover:text-parchment font-semibold text-sm transition-colors underline underline-offset-4 decoration-brass/50">
+              <span data-i18n="ctaQuiz">Білімді Тексеру</span>
+            </a>
+          </div>
+
+          <!-- Biome Quick-Filter Pills -->
+          <div class="pt-4 border-t border-brass/15">
+            <div data-i18n="biomeQuickLabel" class="text-xs uppercase tracking-widest text-sage/80 mb-3 font-semibold">
+              Экожүйе бойынша жылдам сүзгі (Биомдар):
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="quickFilterBiome('chalk')" class="px-3.5 py-2 rounded-xl bg-velvet/90 hover:border-terracotta border border-brass/25 text-xs font-medium text-parchment transition-all flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-amber-200"></span>
+                <span data-i18n="biomeChalk">Борлы таулар (7)</span>
+              </button>
+              <button onclick="quickFilterBiome('steppe')" class="px-3.5 py-2 rounded-xl bg-velvet/90 hover:border-terracotta border border-brass/25 text-xs font-medium text-parchment transition-all flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+                <span data-i18n="biomeSteppe">Далалық алқаптар (13)</span>
+              </button>
+              <button onclick="quickFilterBiome('sand')" class="px-3.5 py-2 rounded-xl bg-velvet/90 hover:border-terracotta border border-brass/25 text-xs font-medium text-parchment transition-all flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-yellow-500"></span>
+                <span data-i18n="biomeSand">Құмды массивтер (4)</span>
+              </button>
+              <button onclick="quickFilterBiome('riparian')" class="px-3.5 py-2 rounded-xl bg-velvet/90 hover:border-terracotta border border-brass/25 text-xs font-medium text-parchment transition-all flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span data-i18n="biomeRiparian">Ылғалды шалғындар мен су айдындары (6)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Personalization & Herbarium Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-velvet border border-brass/35 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+            <!-- Decorative Herbarium Stamp -->
+            <div class="flex items-center justify-between border-b border-brass/20 pb-4 mb-5">
+              <div>
+                <span class="text-[11px] uppercase tracking-[0.2em] text-terracotta font-bold block" data-i18n="profileBadge">Цифрлық Зерттеуші Папкасы</span>
+                <h2 class="font-editorial text-2xl font-bold text-parchment mt-0.5" data-i18n="profileTitle">Менің Цифрлық Гербарийім</h2>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-obsidian border border-brass/30 flex items-center justify-center text-brass font-editorial text-lg font-bold">
+                №30
+              </div>
+            </div>
+
+            <!-- Persona Role Selector -->
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-sage mb-2" data-i18n="roleLabel">Зерттеуші мәртебесі / бағыты:</label>
+                <div class="grid grid-cols-2 gap-2" id="persona-buttons">
+                  <button type="button" onclick="setPersona('researcher')" data-persona="researcher" class="persona-btn text-left p-2.5 rounded-xl border text-xs font-semibold transition-all bg-terracotta/15 border-terracotta text-parchment">
+                    🔬 <span data-i18n="roleResearcher">Ботаник / Зерттеуші</span>
+                  </button>
+                  <button type="button" onclick="setPersona('architect')" data-persona="architect" class="persona-btn text-left p-2.5 rounded-xl border border-brass/20 bg-obsidian/50 text-sage hover:text-parchment text-xs font-semibold transition-all">
+                    🏛️ <span data-i18n="roleArchitect">Эко-сәулетші</span>
+                  </button>
+                  <button type="button" onclick="setPersona('student')" data-persona="student" class="persona-btn text-left p-2.5 rounded-xl border border-brass/20 bg-obsidian/50 text-sage hover:text-parchment text-xs font-semibold transition-all">
+                    🎓 <span data-i18n="roleStudent">Студент / Оқушы</span>
+                  </button>
+                  <button type="button" onclick="setPersona('eco')" data-persona="eco" class="persona-btn text-left p-2.5 rounded-xl border border-brass/20 bg-obsidian/50 text-sage hover:text-parchment text-xs font-semibold transition-all">
+                    🌿 <span data-i18n="roleEco">Табиғат қорғаушы</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Expedition Region Selector -->
+              <div>
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span class="text-sage font-semibold uppercase tracking-wider" data-i18n="regionLabel">Экспедиция бағыты:</span>
+                  <span class="text-terracotta font-bold" id="region-display">Мұғалжар таулары</span>
+                </div>
+                <select id="expedition-region" onchange="updateRegion(this.value)" class="w-full bg-obsidian border border-brass/30 focus:border-terracotta rounded-xl px-3.5 py-2.5 text-xs font-medium text-parchment outline-none cursor-pointer">
+                  <option value="mugodzhar" data-i18n="regMugodzhar">Мұғалжар таулары (Эндемиктер орталығы)</option>
+                  <option value="aktolagay" data-i18n="regAktolagay">Ақтолағай борлы үстірті</option>
+                  <option value="yrgyz" data-i18n="regYrgyz">Ырғыз-Торғай дала резерваты</option>
+                  <option value="uil" data-i18n="regUil">Ойыл мен Қобда өзен аңғарлары</option>
+                </select>
+              </div>
+
+              <!-- Live Personalization Metrics -->
+              <div class="grid grid-cols-3 gap-2.5 pt-2">
+                <div class="bg-obsidian/80 border border-brass/20 rounded-2xl p-3 text-center">
+                  <div id="hero-saved-count" class="font-editorial text-2xl font-bold text-parchment">0</div>
+                  <div class="text-[11px] text-sage" data-i18n="statSaved">Тіркелген үлгі</div>
+                </div>
+                <div class="bg-obsidian/80 border border-brass/20 rounded-2xl p-3 text-center">
+                  <div id="hero-biodiversity-score" class="font-editorial text-2xl font-bold text-terracotta">0/4</div>
+                  <div class="text-[11px] text-sage" data-i18n="statBio">Биом қамтуы</div>
+                </div>
+                <div class="bg-obsidian/80 border border-brass/20 rounded-2xl p-3 text-center">
+                  <div id="hero-bloom-months" class="font-editorial text-2xl font-bold text-brass">0</div>
+                  <div class="text-[11px] text-sage" data-i18n="statRare">I–II санат</div>
+                </div>
+              </div>
+
+              <button onclick="toggleGardenDrawer(true)" class="w-full py-3 rounded-xl bg-parchment hover:bg-parchmentDark text-ink font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2">
+                <span data-i18n="openProjectBtn">Гербарий Папкасын Ашу</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: 30 RED BOOK PLANTS ATLAS -->
+  <section id="catalog" class="py-16 sm:py-24 border-b border-brass/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-terracotta block mb-2" data-i18n="catalogEyebrow">Цифрлық Ботаникалық Мұрағат</span>
+          <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-parchment" data-i18n="catalogTitle">Ақтөбе Облысының 30 Сирек Өсімдігі</h2>
+        </div>
+        <p class="text-sm text-sage max-w-md" data-i18n="catalogDesc">
+          Қазақстан Республикасының Қызыл кітабына енген Ақтөбе флорасының толық каталогы. Әр түрдің морфологиясы мен ландшафттық қолданылуын зерттеңіз.
+        </p>
+      </div>
+
+      <!-- Filter & Search Bar -->
+      <div class="bg-velvet border border-brass/25 rounded-3xl p-4 sm:p-6 mb-8 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <!-- Search Input -->
+          <div class="md:col-span-5 relative">
+            <input type="text" id="search-input" oninput="applyFilters()" placeholder="Қазақша немесе латынша атауын іздеу..." class="w-full bg-obsidian border border-brass/30 focus:border-terracotta rounded-2xl pl-10 pr-4 py-3 text-sm text-parchment placeholder-sage/60 outline-none transition-colors" />
+            <svg class="w-4 h-4 text-sage absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
+          </div>
+
+          <!-- Category Filter -->
+          <div class="md:col-span-3">
+            <select id="category-filter" onchange="applyFilters()" class="w-full bg-obsidian border border-brass/30 focus:border-terracotta rounded-2xl px-4 py-3 text-sm text-parchment outline-none cursor-pointer">
+              <option value="all" data-i18n="optAllCat">Барлық санаттар (I–III)</option>
+              <option value="I" data-i18n="optCat1">I санат — Жойылып бара жатқан</option>
+              <option value="II" data-i18n="optCat2">II санат — Саны азайып бара жатқан</option>
+              <option value="III" data-i18n="optCat3">III санат — Сирек кездесетін</option>
+            </select>
+          </div>
+
+          <!-- Biome Filter -->
+          <div class="md:col-span-2">
+            <select id="biome-filter" onchange="applyFilters()" class="w-full bg-obsidian border border-brass/30 focus:border-terracotta rounded-2xl px-4 py-3 text-sm text-parchment outline-none cursor-pointer">
+              <option value="all" data-i18n="optAllBiome">Барлық биомдар</option>
+              <option value="chalk" data-i18n="optChalk">Борлы таулар</option>
+              <option value="steppe" data-i18n="optSteppe">Далалық алқап</option>
+              <option value="sand" data-i18n="optSand">Құмды массив</option>
+              <option value="riparian" data-i18n="optRiparian">Ылғалды шалғын / Су</option>
+            </select>
+          </div>
+
+          <!-- Tier Filter -->
+          <div class="md:col-span-2">
+            <select id="tier-filter" onchange="applyFilters()" class="w-full bg-obsidian border border-brass/30 focus:border-terracotta rounded-2xl px-4 py-3 text-sm text-parchment outline-none cursor-pointer">
+              <option value="all" data-i18n="optAllTier">Барлық қабаттар</option>
+              <option value="tall" data-i18n="optTall">1-қабат: Биік</option>
+              <option value="medium" data-i18n="optMedium">2-қабат: Орташа</option>
+              <option value="ground" data-i18n="optGround">3-қабат: Төменгі</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Active Count & Reset -->
+        <div class="flex items-center justify-between text-xs text-sage pt-1">
+          <div>
+            <span data-i18n="showingText">Көрсетілуде:</span> <strong id="visible-count" class="text-parchment">30</strong> / 30 <span data-i18n="speciesUnit">түр</span>
+          </div>
+          <button onclick="resetFilters()" class="text-terracotta hover:underline font-semibold" data-i18n="resetFiltersBtn">Сүзгілерді тазалау</button>
+        </div>
+      </div>
+
+      <!-- 30 Plants Grid -->
+      <div id="plants-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: LANDSCAPE DESIGN CONSTRUCTOR -->
+  <section id="constructor" class="py-16 sm:py-24 border-b border-brass/15 bg-velvet/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-terracotta block mb-2" data-i18n="constEyebrow">Интерактивті Жобалау Студиясы</span>
+        <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-parchment mb-4" data-i18n="constTitle">Ландшафт Дизайны Конструкторы</h2>
+        <p class="text-sm sm:text-base text-sage" data-i18n="constDesc">
+          Учаскеңіздің топырақ құрамын, күн түсу режимін және сәулеттік стилін таңдаңыз — жүйе Ақтөбе флорасына бейімделген 3 қабатты үйлесімді композицияны құрастырып береді.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Parameters Panel -->
+        <div class="lg:col-span-5 bg-velvet border border-brass/30 rounded-3xl p-6 sm:p-8 space-y-6">
+          <!-- Parameter 1: Soil & Relief -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-brass mb-2.5" data-i18n="soilLabel">1. Топырақ және рельеф түрі</label>
+            <div class="grid grid-cols-1 gap-2.5" id="soil-options">
+              <button type="button" onclick="selectConstructorOption('soil', 'chalk')" data-val="chalk" class="const-soil-btn text-left p-3.5 rounded-2xl border border-terracotta bg-terracotta/15 text-parchment text-sm font-medium transition-all">
+                🏔️ <span data-i18n="soilChalk">Борлы-әктасты беткей (Ақтолағай типі)</span>
+              </button>
+              <button type="button" onclick="selectConstructorOption('soil', 'steppe')" data-val="steppe" class="const-soil-btn text-left p-3.5 rounded-2xl border border-brass/20 bg-obsidian/60 text-sage hover:text-parchment text-sm font-medium transition-all">
+                🌾 <span data-i18n="soilSteppe">Құмды-саздақ дала (Қара топырақ)</span>
+              </button>
+              <button type="button" onclick="selectConstructorOption('soil', 'riparian')" data-val="riparian" class="const-soil-btn text-left p-3.5 rounded-2xl border border-brass/20 bg-obsidian/60 text-sage hover:text-parchment text-sm font-medium transition-all">
+                💧 <span data-i18n="soilRiparian">Ылғалды өзен аңғары мен жағалау</span>
+              </button>
+              <button type="button" onclick="selectConstructorOption('soil', 'rocky')" data-val="rocky" class="const-soil-btn text-left p-3.5 rounded-2xl border border-brass/20 bg-obsidian/60 text-sage hover:text-parchment text-sm font-medium transition-all">
+                🪨 <span data-i18n="soilRocky">Құрғақ тастақты Мұғалжар қырқасы</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Parameter 2: Microclimate / Sun -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-brass mb-2.5" data-i18n="sunLabel">2. Микроклимат және жарық режимі</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="selectConstructorOption('sun', 'full')" data-val="full" class="const-sun-btn p-3 rounded-xl border border-terracotta bg-terracotta/15 text-parchment text-xs font-semibold text-center transition-all">
+                ☀️ <span data-i18n="sunFull">Ашық күн</span>
+              </button>
+              <button type="button" onclick="selectConstructorOption('sun', 'partial')" data-val="partial" class="const-sun-btn p-3 rounded-xl border border-brass/20 bg-obsidian/60 text-sage hover:text-parchment text-xs font-semibold text-center transition-all">
+                ⛅ <span data-i18n="sunPartial">Жартылай көлеңке</span>
+              </button>
+              <button type="button" onclick="selectConstructorOption('sun', 'moist')" data-val="moist" class="const-sun-btn p-3 rounded-xl border border-brass/20 bg-obsidian/60 text-sage hover:text-parchment text-xs font-semibold text-center transition-all">
+                🌫️ <span data-i18n="sunMoist">Көлеңкелі-ылғалды</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Parameter 3: Landscape Style -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-brass mb-2.5" data-i18n="styleLabel">3. Ландшафт композициясының стилі</label>
+            <div class="grid grid-cols-1 gap-2">
+              <button type="button" onclick="selectConstructorOption('style', 'rockery')" data-val="rockery" class="const-style-btn text-left p-3 rounded-xl border border-terracotta bg-terracotta/15 text-parchment text-xs font-semibold transition-all">
+                ✦ <span data-i18n="styleRockery">Табиғи дала рокарийі (Альпілік төбешік)</span>
+              </button>
+              <button type="button" onclick="selectConstructorOption('style', 'ethno')" data-val="ethno" class="const-style-btn text-left p-3 rounded-xl border border-brass/20 bg-obsidian/60 text-sage hover:text-parchment text-xs font-semibold transition-all">
+                ✦ <span data-i18n="styleEthno">Минималистік этно-бақ (Монохромды текстура)</span>
+              </button>
+              <button type="button" onclick="selectConstructorOption('style', 'mixborder')" data-val="mixborder" class="const-style-btn text-left p-3 rounded-xl border border-brass/20 bg-obsidian/60 text-sage hover:text-parchment text-xs font-semibold transition-all">
+                ✦ <span data-i18n="styleMixborder">Көпқабатты ботаникалық миксбордер</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Generated Architectural Composition -->
+        <div class="lg:col-span-7 bg-parchment text-ink rounded-3xl p-6 sm:p-8 shadow-2xl border border-brass">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-ink/15 pb-5 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-terracottaDark" data-i18n="compResultTag">Ұсынылған 3-қабатты схема</span>
+              <h3 id="comp-title" class="font-editorial text-2xl sm:text-3xl font-bold text-ink mt-1">
+                Борлы-Әктасты Беткей Рокарийі
+              </h3>
+            </div>
+            <button onclick="addCompositionToGarden()" class="px-4 py-2.5 rounded-xl bg-ink hover:bg-velvet text-parchment text-xs font-bold transition-colors flex items-center gap-2 shadow-md">
+              <span>+</span>
+              <span data-i18n="addAllCompBtn">Бүкіл кешенді Гербарийге тіркеу</span>
+            </button>
+          </div>
+
+          <!-- Visual Tier Elevation Diagram SVG -->
+          <div class="bg-parchmentDark/60 border border-ink/10 rounded-2xl p-4 mb-6">
+            <div class="text-[11px] uppercase tracking-wider font-bold text-ink/60 mb-2" data-i18n="tierDiagramLabel">Кеңістіктік қабаттардың сәулеттік қимасы:</div>
+            <svg viewBox="0 0 600 130" class="w-full h-auto">
+              <!-- Ground line -->
+              <path d="M10 112 Q 160 102, 310 108 T 590 110" stroke="#18221D" stroke-width="2" fill="none" opacity="0.35"/>
+              <!-- Tier 1: Tall -->
+              <g transform="translate(85, 18)">
+                <rect x="0" y="0" width="130" height="86" rx="14" fill="#16211C"/>
+                <circle cx="65" cy="30" r="16" fill="#D48C56" opacity="0.85"/>
+                <line x1="65" y1="30" x2="65" y2="74" stroke="#F4EFE6" stroke-width="2.5"/>
+                <text x="65" y="64" text-anchor="middle" fill="#F4EFE6" font-size="10" font-weight="bold">1-ҚАБАТ (80–250 см)</text>
+              </g>
+              <!-- Tier 2: Medium -->
+              <g transform="translate(235, 38)">
+                <rect x="0" y="0" width="130" height="66" rx="14" fill="#25382F"/>
+                <circle cx="52" cy="24" r="10" fill="#C8A96E"/>
+                <circle cx="78" cy="22" r="11" fill="#D48C56"/>
+                <text x="65" y="52" text-anchor="middle" fill="#F4EFE6" font-size="10" font-weight="bold">2-ҚАБАТ (30–75 см)</text>
+              </g>
+              <!-- Tier 3: Groundcover -->
+              <g transform="translate(385, 56)">
+                <rect x="0" y="0" width="130" height="48" rx="14" fill="#3B5447"/>
+                <circle cx="40" cy="18" r="6" fill="#F4EFE6"/>
+                <circle cx="65" cy="16" r="7" fill="#D48C56"/>
+                <circle cx="90" cy="18" r="6" fill="#C8A96E"/>
+                <text x="65" y="38" text-anchor="middle" fill="#F4EFE6" font-size="10" font-weight="bold">3-ҚАБАТ (5–25 см)</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 3 Tiers Plant Cards -->
+          <div id="constructor-tiers" class="space-y-4">
+            <!-- Populated dynamically via JS -->
+          </div>
+
+          <!-- Architectural Spacing & Care Advice -->
+          <div class="mt-6 p-4 rounded-2xl bg-ink/5 border border-ink/10 text-xs text-ink/85 leading-relaxed">
+            <strong class="text-ink" data-i18n="agrotechTitle">Агротехникалық кеңес:</strong>
+            <span id="comp-advice">Отырғызу тығыздығы: 1 м² ауданға 5–7 дана. Дренаж қабаты ретінде ұсақталған бор тасы мен өзен құмын (3:1) қолданыңыз.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: PHENOLOGICAL BLOOMING CALENDAR -->
+  <section id="calendar" class="py-16 sm:py-24 border-b border-brass/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-terracotta block mb-2" data-i18n="calEyebrow">Маусымдық Динамика</span>
+          <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-parchment" data-i18n="calTitle">Фенологиялық Гүлдеу Күнтізбесі</h2>
+        </div>
+        <p class="text-sm text-sage max-w-md" data-i18n="calDesc">
+          Сәуірден Тамызға дейінгі үздіксіз гүлдеу толқынын жоспарлаңыз. Айды таңдап, сол кезеңде гүлдейтін Қызыл кітап өсімдіктерін көріңіз.
+        </p>
+      </div>
+
+      <!-- Month Selector Pills -->
+      <div class="flex flex-wrap items-center gap-2.5 mb-8" id="month-tabs">
+        <button onclick="selectMonth('all')" data-month="all" class="month-btn px-5 py-3 rounded-2xl bg-terracotta text-obsidian font-bold text-xs sm:text-sm transition-all">
+          ✨ <span data-i18n="monthAll">Үздіксіз гүлдеу (Барлық айлар)</span>
+        </button>
+        <button onclick="selectMonth('4')" data-month="4" class="month-btn px-5 py-3 rounded-2xl bg-velvet border border-brass/25 text-parchment hover:border-terracotta font-semibold text-xs sm:text-sm transition-all">
+          <span data-i18n="month4">Сәуір (April)</span>
+        </button>
+        <button onclick="selectMonth('5')" data-month="5" class="month-btn px-5 py-3 rounded-2xl bg-velvet border border-brass/25 text-parchment hover:border-terracotta font-semibold text-xs sm:text-sm transition-all">
+          <span data-i18n="month5">Мамыр (May)</span>
+        </button>
+        <button onclick="selectMonth('6')" data-month="6" class="month-btn px-5 py-3 rounded-2xl bg-velvet border border-brass/25 text-parchment hover:border-terracotta font-semibold text-xs sm:text-sm transition-all">
+          <span data-i18n="month6">Маусым (June)</span>
+        </button>
+        <button onclick="selectMonth('7')" data-month="7" class="month-btn px-5 py-3 rounded-2xl bg-velvet border border-brass/25 text-parchment hover:border-terracotta font-semibold text-xs sm:text-sm transition-all">
+          <span data-i18n="month7">Шілде (July)</span>
+        </button>
+        <button onclick="selectMonth('8')" data-month="8" class="month-btn px-5 py-3 rounded-2xl bg-velvet border border-brass/25 text-parchment hover:border-terracotta font-semibold text-xs sm:text-sm transition-all">
+          <span data-i18n="month8">Тамыз (August)</span>
+        </button>
+      </div>
+
+      <!-- Seasonal Tip Banner -->
+      <div id="season-banner" class="bg-velvet border border-brass/30 rounded-2xl p-5 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-terracotta/20 text-terracotta flex items-center justify-center font-editorial text-xl font-bold shrink-0">✿</div>
+          <div>
+            <div id="season-title" class="font-bold text-parchment text-sm">Көктем-Жаз Фенологиялық Спектрі (Сәуір – Тамыз)</div>
+            <div id="season-desc" class="text-xs text-sage mt-0.5">Ерте көктемгі эфемероидтардан (қызғалдақ, жанаргүл) жаздың соңындағы далалық боз бен кермектерге дейінгі 5 айлық үздіксіз гүлдеу тізбегі.</div>
+          </div>
+        </div>
+        <div class="text-xs font-bold text-brass whitespace-nowrap">
+          <span id="calendar-match-count">30</span> <span data-i18n="bloomingSpeciesLabel">өсімдік белсенді</span>
+        </div>
+      </div>
+
+      <!-- Calendar Matrix List -->
+      <div id="calendar-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: SELF-CHECK KNOWLEDGE QUIZ -->
+  <section id="quiz" class="py-16 sm:py-24 border-b border-brass/15 bg-velvet/30">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-terracotta block mb-2" data-i18n="quizEyebrow">Интерактивті Эко-Аттестация</span>
+        <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-parchment" data-i18n="quizTitle">Өзіңді Тексеру: Ақтөбе Флорасы</h2>
+        <p class="text-sm text-sage mt-2 max-w-xl mx-auto" data-i18n="quizDesc">
+          Ақтөбе облысының Қызыл кітабына енген 30 өсімдік, олардың сиректік санаттары, биомдары және ландшафт сәулеті бойынша 20 сұрақтан өтіңіз.
+        </p>
+      </div>
+
+      <div id="quiz-container" class="bg-velvet border border-brass/35 rounded-3xl p-6 sm:p-10 shadow-2xl">
+        <!-- Quiz Progress Header -->
+        <div class="flex items-center justify-between text-xs font-semibold text-sage mb-4">
+          <span><span data-i18n="questionWord">Сұрақ</span> <span id="quiz-current" class="text-terracotta font-bold">1</span> / 20</span>
+          <span><span data-i18n="scoreWord">Ұпай:</span> <span id="quiz-score" class="text-brass font-bold">0</span> / 20</span>
+        </div>
+        <div class="w-full h-2 bg-obsidian rounded-full overflow-hidden mb-8">
+          <div id="quiz-progress-bar" class="h-full bg-terracotta transition-all duration-300" style="width: 5%"></div>
+        </div>
+
+        <!-- Question Body -->
+        <div id="quiz-body">
+          <h3 id="quiz-question-text" class="font-editorial text-2xl sm:text-3xl font-bold text-parchment mb-6 leading-snug">
+            ...
+          </h3>
+          <div id="quiz-options" class="space-y-3">
+            <!-- Options injected here -->
+          </div>
+          <div id="quiz-feedback" class="hidden mt-6 p-4 rounded-2xl text-sm border"></div>
+          <div class="mt-6 flex items-center justify-between gap-3">
+            <button onclick="restartQuiz()" class="px-4 py-2.5 rounded-xl border border-brass/25 text-sage hover:text-parchment text-xs font-semibold transition-colors" data-i18n="resetQuizSmallBtn">
+              Қайта бастау
+            </button>
+            <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-6 py-3 rounded-xl bg-terracotta hover:bg-terracottaDark text-obsidian font-bold text-sm transition-colors">
+              <span data-i18n="nextQuestionBtn">Келесі сұрақ →</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Result Screen -->
+        <div id="quiz-result" class="hidden text-center py-6 space-y-6">
+          <div class="w-24 h-24 rounded-full bg-terracotta/20 border-2 border-terracotta text-terracotta flex items-center justify-center mx-auto font-editorial text-3xl font-bold" id="final-score-circle">
+            16/20
+          </div>
+          <div>
+            <span class="text-xs uppercase tracking-widest text-brass font-bold" data-i18n="certBadge">STEPPE HERBARIUM СЕРТИФИКАТЫ</span>
+            <h3 id="quiz-rank-title" class="font-editorial text-3xl sm:text-4xl font-bold text-parchment mt-1">
+              Дала Флорасының Сарапшысы
+            </h3>
+            <p id="quiz-rank-desc" class="text-sm text-sage max-w-lg mx-auto mt-2">
+              Сіз Ақтөбе облысының Қызыл кітап өсімдіктерін және экологиялық ландшафт негіздерін жоғары деңгейде меңгердіңіз!
+            </p>
+          </div>
+          <div id="quiz-review-summary" class="text-left max-w-2xl mx-auto bg-obsidian/80 border border-brass/25 rounded-2xl p-4 sm:p-5 max-h-64 overflow-y-auto space-y-2.5 text-xs">
+            <!-- Answer review summary injected here -->
+          </div>
+          <button onclick="restartQuiz()" class="px-6 py-3 rounded-xl bg-parchment hover:bg-parchmentDark text-ink font-bold text-sm transition-colors">
+            <span data-i18n="restartQuizBtn">Тестті қайта тапсыру</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEGAL & ECOLOGICAL CONSERVATION FOOTER -->
+  <footer class="bg-obsidian pt-12 pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <!-- Warning Banner -->
+      <div class="bg-terracotta/15 border border-terracotta/50 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <div class="w-11 h-11 rounded-xl bg-terracotta text-obsidian flex items-center justify-center font-bold text-xl shrink-0">
+          ⚠️
+        </div>
+        <p data-i18n="legalWarning" class="text-sm sm:text-base text-parchment font-medium leading-relaxed">
+          ⚠️ Ескерту: Сирек кездесетін өсімдіктерді табиғи ортадан қазып алуға заңмен тыйым салынған (ҚР ҚК 339-бабы). Ландшафтта тек арнайы ботаникалық питомниктерде көбейтілген сертификатталған көшеттер қолданылады.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sage border-t border-brass/15 pt-8">
+        <div class="font-editorial text-lg text-parchment">
+          STEPPE HERBARIUM <span class="text-terracotta">· АҚТӨБЕ</span>
+        </div>
+        <div data-i18n="footerCopy">
+          Ақтөбе облысының сирек және эндемик өсімдіктерінің цифрлық атласы • 30 Қызыл кітап түрі
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PLANT DETAIL MODAL -->
+  <div id="plant-modal" onclick="if(event.target===this) closePlantModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/85 backdrop-blur-sm">
+    <div class="bg-parchment text-ink border-2 border-brass rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+      <button onclick="closePlantModal()" class="sticky top-4 float-right mr-4 mt-4 w-10 h-10 rounded-full bg-ink text-parchment hover:bg-terracotta hover:text-obsidian flex items-center justify-center font-bold transition-colors z-10">
+        ✕
+      </button>
+      <div id="modal-content" class="p-6 sm:p-8 clear-both"></div>
+    </div>
+  </div>
+
+  <!-- PERSONALIZED DIGITAL HERBARIUM SLIDE-OVER DRAWER -->
+  <div id="garden-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleGardenDrawer(false)" class="absolute inset-0 bg-obsidian/80 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-velvet border-l border-brass/35 shadow-2xl flex flex-col justify-between overflow-hidden">
+      <!-- Drawer Header -->
+      <div class="p-6 border-b border-brass/20 flex items-center justify-between bg-obsidian/60">
+        <div>
+          <span class="text-[11px] uppercase tracking-widest text-terracotta font-bold" id="drawer-persona-label">Ботаник / Зерттеуші</span>
+          <h3 class="font-editorial text-2xl font-bold text-parchment" data-i18n="drawerTitle">Менің Цифрлық Гербарийім</h3>
+        </div>
+        <button onclick="toggleGardenDrawer(false)" class="w-9 h-9 rounded-full bg-velvetLight text-parchment hover:bg-terracotta hover:text-obsidian flex items-center justify-center font-bold transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div class="p-6 overflow-y-auto flex-1 space-y-5">
+        <!-- Summary Box -->
+        <div class="bg-obsidian/80 border border-brass/25 rounded-2xl p-4 grid grid-cols-3 gap-2 text-center">
+          <div>
+            <div class="text-xs text-sage" data-i18n="drawerRegion">Экспедиция</div>
+            <div class="font-bold text-parchment text-xs mt-1 truncate" id="drawer-region-val">Мұғалжар</div>
+          </div>
+          <div>
+            <div class="text-xs text-sage" data-i18n="drawerCount">Гербарий қоры</div>
+            <div class="font-bold text-terracotta text-sm mt-0.5"><span id="drawer-count-val">0</span> / 30</div>
+          </div>
+          <div>
+            <div class="text-xs text-sage" data-i18n="drawerRare">I–II санат</div>
+            <div class="font-bold text-brass text-sm mt-0.5"><span id="drawer-rare-val">0</span> түр</div>
+          </div>
+        </div>
+
+        <!-- Ethical Conservation Note -->
+        <div class="p-3 rounded-xl bg-terracotta/10 border border-terracotta/30 text-[11px] text-parchment/90 leading-relaxed" data-i18n="drawerEthicalNote">
+          📖 Цифрлық тіркеу парағы: өсімдіктер табиғаттан жұлынбай, тек ғылыми бақылау және фото-фиксация негізінде каталогқа енгізіледі.
+        </div>
+
+        <!-- Saved Herbarium Sheets List -->
+        <div id="garden-list" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="p-5 border-t border-brass/20 bg-obsidian/80 flex items-center justify-between gap-3">
+        <button onclick="clearGarden()" class="px-4 py-2.5 rounded-xl border border-brass/30 text-sage hover:text-parchment text-xs font-semibold transition-colors" data-i18n="clearGardenBtn">
+          Папканы тазалау
+        </button>
+        <button onclick="copyGardenPlan()" class="flex-1 py-2.5 px-4 rounded-xl bg-terracotta hover:bg-terracottaDark text-obsidian font-bold text-xs uppercase tracking-wider transition-colors">
+          📋 <span data-i18n="exportPlanBtn">Гербарий есебін көшіру</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE DATABASE OF 30 RED BOOK PLANTS OF AKTOBE REGION
+    // =========================================================================
+    const PLANTS_DB = [
+      {
+        id: 1,
+        kk: "Шренк қызғалдағы",
+        ru: "Тюльпан Шренка",
+        en: "Schrenk's Tulip",
+        latin: "Tulipa schrenkii",
+        category: "II",
+        biome: "steppe",
+        tier: "ground",
+        height: "15–30 см",
+        months: [4, 5],
+        colorHex: "#D94E34",
+        svgType: "tulip",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Tulipa_schrenkii_01.jpg?width=800",
+        flower: "Ірі, бокал тәрізді, қызыл, сары, қызғылт немесе ала түсті, түбінде қара не сары дағы бар.",
+        leaf: "3–4 көкшіл-сұр, жиегі толқынды жапырақтары сабақты орап орналасады.",
+        fruit: "Үш қырлы, көп тұқымды қауашақ; тұқым арқылы (5–7 жылда гүлдейді) көбейеді.",
+        landscape: "Далалық рокарийлерде, көктемгі эфемероидты миксбордерлерде және табиғи газондарда акцент ретінде."
+      },
+      {
+        id: 2,
+        kk: "Биберштейн қызғалдағы",
+        ru: "Тюльпан Биберштейна",
+        en: "Bieberstein's Tulip",
+        latin: "Tulipa biebersteiniana",
+        category: "III",
+        biome: "steppe",
+        tier: "ground",
+        height: "15–25 см",
+        months: [4, 5],
+        colorHex: "#EAB308",
+        svgType: "tulip",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Tulipa_biebersteiniana_01.jpg?width=800",
+        flower: "Жұлдызша тәрізді ашылатын алтын-сары гүлдері хош иісті, 6 сүйір күлтелі.",
+        leaf: "2–3 таспа тәрізді жіңішке, жалаңаш жасыл жапырақтар.",
+        fruit: "Сопақша қауашақ; пиязшық және тұқым арқылы көбейеді.",
+        landscape: "Бұталардың түбіндегі жартылай көлеңкелі жиектерде және көктемгі кілемді композицияларда."
+      },
+      {
+        id: 3,
+        kk: "Қосгүлді қызғалдақ",
+        ru: "Тюльпан двуцветковый",
+        en: "Two-flowered Tulip",
+        latin: "Tulipa biflora",
+        category: "III",
+        biome: "steppe",
+        tier: "ground",
+        height: "10–20 см",
+        months: [4],
+        colorHex: "#F8FAFC",
+        svgType: "tulip",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Tulipa_biflora_001.JPG?width=640",
+        flower: "Бір сабақта 1–3 ұсақ ақ гүл, ортасы сары, сыртқы күлтелері күлгін реңкті.",
+        leaf: "Екі таспа тәрізді, көкшіл реңкті қысқа жапырақ.",
+        fruit: "Домалақ-үшқырлы қауашақ; тұқыммен баяу көбейеді.",
+        landscape: "Ерте көктемгі альпілік төбешіктер мен құрғақ тастақты бақшаларға өте қолайлы."
+      },
+      {
+        id: 4,
+        kk: "Бор сиякөгі",
+        ru: "Льнянка меловая",
+        en: "Chalk Toadflax",
+        latin: "Linaria cretacea",
+        category: "II",
+        biome: "chalk",
+        tier: "ground",
+        height: "10–25 см",
+        months: [6, 7],
+        colorHex: "#FDE047",
+        svgType: "herb",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Linaria_vulgaris_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-088.jpg?width=640",
+        flower: "Екі ерінді, ашық сары түсті, ұзын тепкісі бар шашақ гүлшоғыры.",
+        leaf: "Етті, көкшіл-сұр, кезектесіп орналасқан сопақша жапырақтар.",
+        fruit: "Шар тәрізді қауашақ; борлы үгінділерде тұқым арқылы таралады.",
+        landscape: "Ақтолағай стиліндегі борлы-әктасты рокарийлер мен құрғақ беткейлерді бекітуде."
+      },
+      {
+        id: 5,
+        kk: "Бор сылдыршөбі",
+        ru: "Смолёвка меловая",
+        en: "Chalk Catchfly",
+        latin: "Silene cretacea",
+        category: "II",
+        biome: "chalk",
+        tier: "ground",
+        height: "15–30 см",
+        months: [6, 7, 8],
+        colorHex: "#F1F5F9",
+        svgType: "star",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Silene_nutans_02.jpg?width=640",
+        flower: "Ақшыл-жасыл немесе ақ түсті, 5 терең тілімделген күлтелі түнгі хош иісті гүл.",
+        leaf: "Жіңішке, ұсақ, сұрғылт-жасыл жапырақтар жастықша түзеді.",
+        fruit: "Сопақша қауашақ; тұқым арқылы көбейеді.",
+        landscape: "Тасты қабырғалар (подпорные стенки) мен гравийлі бақтарда жастықша тәрізді жамылғы ретінде."
+      },
+      {
+        id: 6,
+        kk: "Бор таспасы (Түйесіңір)",
+        ru: "Астрагал меловой",
+        en: "Chalk Milkvetch",
+        latin: "Astragalus cretaceus",
+        category: "III",
+        biome: "chalk",
+        tier: "ground",
+        height: "15–35 см",
+        months: [5, 6],
+        colorHex: "#E879F9",
+        svgType: "spike",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Atraphaxis_frutescens_01.jpg?width=800",
+        flower: "Күлгін-қызғылт түсті көбелек тәрізді гүлдер тығыз домалақ бастарға жиналған.",
+        leaf: "Күрделі қауырсынды, күміс түсті түкті жапырақтар.",
+        fruit: "Үрленген, түкті бұршаққап; топырақты азотпен байытады.",
+        landscape: "Күміс реңкті жапырақтары минималистік этно-бақтар мен құрғақ еңістерде ерекше көрінеді."
+      },
+      {
+        id: 7,
+        kk: "Троцкий түймедағы",
+        ru: "Пупавка Троицкого",
+        en: "Trotzky's Chamomile",
+        latin: "Anthemis trotzkiana",
+        category: "II",
+        biome: "chalk",
+        tier: "ground",
+        height: "10–25 см",
+        months: [6, 7],
+        colorHex: "#FACC15",
+        svgType: "daisy",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Anthemis_tinctoria_01.jpg?width=640",
+        flower: "Сары түтікшелі себетгүлдері күміс-сұр өркендердің ұшында орналасады.",
+        leaf: "Қалың ақ киіздей түкті, қауырсынды тілімделген сәндік жапырақтар.",
+        fruit: "Қырлы тұқымша; тұқыммен және бұтаны бөлу арқылы көбейеді.",
+        landscape: "Құрғақшылыққа аса төзімді күміс-сұр жиек (бордюр) және рокарий өсімдігі."
+      },
+      {
+        id: 8,
+        kk: "Реликті кәдімгі емен",
+        ru: "Дуб черешчатый (реликтовый)",
+        en: "Relict English Oak",
+        latin: "Quercus robur",
+        category: "III",
+        biome: "riparian",
+        tier: "tall",
+        height: "12–25 м",
+        months: [5],
+        colorHex: "#65A30D",
+        svgType: "tree",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Quercus_robur_acorns.jpg?width=640",
+        flower: "Бір үйлі, сырға тәрізді сарғыш-жасыл аталық және ұсақ аналық гүлдер.",
+        leaf: "Қалақшалы, тығыз, қою жасыл, күзде қола-қоңыр реңкке енетін жапырақ.",
+        fruit: "Тостағаншалы жаңғақ (емен жаңғағы); питомник көшеттері арқылы егіледі.",
+        landscape: "Ірі саябақтар мен өзен жағалауындағы басты сәулеттік солитер (Ақтөбе — таралуының оңтүстік-шығыс шекарасы)."
+      },
+      {
+        id: 9,
+        kk: "Борлы реликті қарағай",
+        ru: "Сосна меловая (реликтовая)",
+        en: "Chalk Scots Pine",
+        latin: "Pinus sylvestris var. cretacea",
+        category: "II",
+        biome: "chalk",
+        tier: "tall",
+        height: "10–20 м",
+        months: [5, 6],
+        colorHex: "#15803D",
+        svgType: "pine",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Pinus_sylvestris_cretacea.jpg?width=640",
+        flower: "Сары аталық масақшалар мен қызғылт аналық бүршіктер.",
+        leaf: "Жұптасып орналасқан, көкшіл-жасыл, шайырлы қылқандар.",
+        fruit: "Қоңыр сүректі бүр; тұқымнан өсірілген жабық тамырлы көшеттер.",
+        landscape: "Жыл бойы жасыл тұратын құрылымдық доминант, әктасты және құмды топыраққа төзімді."
+      },
+      {
+        id: 10,
+        kk: "Қара қандыағаш",
+        ru: "Ольха чёрная (клейкая)",
+        en: "Black Alder",
+        latin: "Alnus glutinosa",
+        category: "III",
+        biome: "riparian",
+        tier: "tall",
+        height: "8–18 м",
+        months: [4],
+        colorHex: "#4D7C0F",
+        svgType: "tree",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Alnus_glutinosa_003.JPG?width=640",
+        flower: "Ерте көктемде жапырақ шықпай тұрып ашылатын қоңыр-қызыл сырғалар.",
+        leaf: "Дөңгелек, ұшы ойық, жас кезінде жабысқақ жылтыр жапырақтар.",
+        fruit: "Қара-қоңыр сүректі бүршіктер; жағалауды эрозиядан қорғайды.",
+        landscape: "Жасанды тоғандар, бұлақтар мен ылғалды аңғарлардың табиғи жиегін көгалдандыруда."
+      },
+      {
+        id: 11,
+        kk: "Ашық құндызшөп (Сібір қандығы)",
+        ru: "Прострел раскрытый (Сон-трава)",
+        en: "Eastern Pasqueflower",
+        latin: "Pulsatilla patens",
+        category: "II",
+        biome: "steppe",
+        tier: "ground",
+        height: "15–35 см",
+        months: [4, 5],
+        colorHex: "#A855F7",
+        svgType: "star",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Pulsatilla_patens_01.jpg?width=640",
+        flower: "Ірі, қоңырау тәрізді күлгін-көк гүлдер, сырты жібектей түкті, ортасы алтын-сары.",
+        leaf: "Саусақ салалы тілімделген жапырақтары гүлдегеннен кейін дамиды.",
+        fruit: "Ұзын қауырсынды өсіндісі бар көп жаңғақша; тамыр жүйесі өте нәзік.",
+        landscape: "Көктемгі миксбордерлер мен қарағай түбіндегі табиғи бақшалардың сәні."
+      },
+      {
+        id: 12,
+        kk: "Дала сәлдегүлі (Жіңішке жапырақты пион)",
+        ru: "Пион тонколистный",
+        en: "Fern-leaf Peony",
+        latin: "Paeonia tenuifolia",
+        category: "II",
+        biome: "steppe",
+        tier: "medium",
+        height: "30–50 см",
+        months: [5],
+        colorHex: "#DC2626",
+        svgType: "peony",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Paeonia_tenuifolia_01.jpg?width=640",
+        flower: "Ірі (8–10 см), қою алқызыл-қызыл күлтелі, алтын түсті аталықтары мол гүл.",
+        leaf: "Өте жіңішке, жіп тәрізді тілімделген ашық жасыл нәзік жапырақтар.",
+        fruit: "Түкті көп жапырақша; тамыр түйнектерін бөлу және тұқым арқылы көбейеді.",
+        landscape: "Кез келген ландшафттың басты көктемгі патшайымы; гүлдеген соң да шілтерлі жапырағы сәнді."
+      },
+      {
+        id: 13,
+        kk: "Кәдімгі таушымылдық",
+        ru: "Пион уклоняющийся (Марьин корень)",
+        en: "Anomalous Peony",
+        latin: "Paeonia anomala",
+        category: "III",
+        biome: "steppe",
+        tier: "medium",
+        height: "60–90 см",
+        months: [5, 6],
+        colorHex: "#DB2777",
+        svgType: "peony",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Paeonia_anomala_01.jpg?width=640",
+        flower: "Ірі, қанық күлгін-қызғылт дара гүлдер, жағымды жұпар иісті.",
+        leaf: "Үштік-қауырсынды тілімделген ірі, қою жасыл жапырақтар.",
+        fruit: "Жұлдызша тәрізді ашылатын ірі қауашақ, ішінде жылтыр қара тұқымдары бар.",
+        landscape: "Көпқабатты миксбордерлердің ортаңғы қабатында және жартылай көлеңкелі аллеяларда."
+      },
+      {
+        id: 14,
+        kk: "Индер шырышы (Сары лапыз)",
+        ru: "Эремурус индерский",
+        en: "Inder Foxtail Lily",
+        latin: "Eremurus inderiensis",
+        category: "III",
+        biome: "sand",
+        tier: "tall",
+        height: "80–140 см",
+        months: [5, 6],
+        colorHex: "#EA580C",
+        svgType: "spike",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Eremurus_robustus_01.jpg?width=640",
+        flower: "Ұзын цилиндр тәрізді шашақ гүлшоғыры, гүлдері қызғылт-қоңыр және сарғыш реңкті.",
+        leaf: "Тамыр маңындағы ұзын, таспа тәрізді, көкшіл-жасыл жапырақтар.",
+        fruit: "Домалақ қауашақ; құмды-саздақ топырақта жақсы өседі.",
+        landscape: "Бақшаға тік сәулеттік ритм беретін биік акцент өсімдігі."
+      },
+      {
+        id: 15,
+        kk: "Бор сүттігені",
+        ru: "Молочай твёрдобокальчатый",
+        en: "Chalk Spurge",
+        latin: "Euphorbia sclerocyathium",
+        category: "II",
+        biome: "chalk",
+        tier: "medium",
+        height: "25–45 см",
+        months: [5, 6, 7],
+        colorHex: "#BEF264",
+        svgType: "herb",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Euphorbia_seguieriana_01.jpg?width=640",
+        flower: "Сары-жасыл түсті шатырша тәрізді гүлшоғырлары ұзақ уақыт сәндік қасиетін сақтайды.",
+        leaf: "Тығыз, көкшіл-жасыл, кезектесіп орналасқан сүтті шырынды жапырақтар.",
+        fruit: "Үш ұялы қауашақ; құрғақшылыққа өте төзімді.",
+        landscape: "Заманауи табиғи бақтарда (New Perennial стилі) құрылымдық шар тәрізді бұта ретінде."
+      },
+      {
+        id: 16,
+        kk: "Қауырсынды боз",
+        ru: "Ковыль перистый",
+        en: "European Feather Grass",
+        latin: "Stipa pennata",
+        category: "III",
+        biome: "steppe",
+        tier: "medium",
+        height: "50–85 см",
+        months: [5, 6],
+        colorHex: "#E2E8F0",
+        svgType: "grass",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Stipa_pennata_001.JPG?width=640",
+        flower: "Желмен тербелетін 30 см-ге дейінгі күміс-ақ қауырсынды қылқанды масақтар.",
+        leaf: "Жіңішке, ширатылған, сұрғылт-жасыл түпті жапырақтар.",
+        fruit: "Өткір ұшты дәнек; тұқым арқылы таралады.",
+        landscape: "Дала ландшафтының жаны — қозғалыс пен жел динамикасын беретін басты сәндік астық тұқымдас."
+      },
+      {
+        id: 17,
+        kk: "Залесский бозы",
+        ru: "Ковыль Залесского",
+        en: "Zalessky's Feather Grass",
+        latin: "Stipa zalesskii",
+        category: "III",
+        biome: "steppe",
+        tier: "medium",
+        height: "45–80 см",
+        months: [5, 6],
+        colorHex: "#CBD5E1",
+        svgType: "grass",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Stipa_capillata_01.jpg?width=640",
+        flower: "Жібектей жылтыр ақшыл-сары қылқанды сыпыртқы гүлшоғыр.",
+        leaf: "Жасыл, сәл бұдырлы жіңішке жапырақтар тығыз шым түзеді.",
+        fruit: "Дәнек; құрғақ далалық беткейлерді бекітеді.",
+        landscape: "Қызғалдақтар мен сәлдегүлдерге мінсіз фон жасайтын табиғи миксбордер компоненті."
+      },
+      {
+        id: 18,
+        kk: "Нағыз шолпаншаш",
+        ru: "Венерин башмачок настоящий",
+        en: "Lady's Slipper Orchid",
+        latin: "Cypripedium calceolus",
+        category: "I",
+        biome: "riparian",
+        tier: "medium",
+        height: "25–50 см",
+        months: [5, 6],
+        colorHex: "#FACC15",
+        svgType: "orchid",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Cypripedium_calceolus_01.jpg?width=640",
+        flower: "Ерекше кебіс тәрізді ашық сары ерінді және қоңыр-күлгін бұралған күлтелі ірі орхидея.",
+        leaf: "3–4 ірі, эллипс тәрізді, қатпарлы жапырақтар сабақты орайды.",
+        fruit: "Ұсақ шаң тәрізді тұқымды қауашақ; микоризалы саңырауқұлақтармен селбесіп өседі.",
+        landscape: "Тек көлеңкелі, ылғалды ботаникалық коллекциялық бақтарда (тек питомник көшеттері!)."
+      },
+      {
+        id: 19,
+        kk: "Телпек сүйсін",
+        ru: "Ятрышник шлемоносный",
+        en: "Military Orchid",
+        latin: "Orchis militaris",
+        category: "II",
+        biome: "riparian",
+        tier: "medium",
+        height: "30–55 см",
+        months: [5, 6],
+        colorHex: "#E879F9",
+        svgType: "orchid",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Orchis_militaris_01.jpg?width=640",
+        flower: "Дулыға тәрізді ақшыл-күлгін және қою пурпур дақты гүлдер тығыз масаққа жиналған.",
+        leaf: "Жылтыр, ашық жасыл сопақша жапырақтар сабақ түбінде орналасады.",
+        fruit: "Қауашақ; тамыр түйнектері арқылы сақталады.",
+        landscape: "Ылғалды шалғынды бақтар мен табиғи тоған маңындағы сәндік топтарда."
+      },
+      {
+        id: 20,
+        kk: "Қатпарлы гладиолус (Қылышшөп)",
+        ru: "Шпажник черепитчатый",
+        en: "Turkish Marsh Gladiolus",
+        latin: "Gladiolus imbricatus",
+        category: "II",
+        biome: "riparian",
+        tier: "medium",
+        height: "45–75 см",
+        months: [6, 7],
+        colorHex: "#C026D3",
+        svgType: "spike",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Gladiolus_imbricatus_01.jpg?width=640",
+        flower: "Бір жақты масаққа орналасқан қанық күлгін-қызыл гүлдер.",
+        leaf: "Қылыш тәрізді тік, жіңішке жасыл жапырақтар.",
+        fruit: "Үш қырлы қауашақ; түйнек-пиязшық арқылы көбейеді.",
+        landscape: "Жаз ортасындағы ылғалды миксбордерлер мен жағалау композицияларында."
+      },
+      {
+        id: 21,
+        kk: "Көктем жанаргүлі",
+        ru: "Адонис весенний (Горицвет)",
+        en: "Spring Pheasant's Eye",
+        latin: "Adonis vernalis",
+        category: "II",
+        biome: "steppe",
+        tier: "medium",
+        height: "20–40 см",
+        months: [4, 5],
+        colorHex: "#FACC15",
+        svgType: "daisy",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Adonis_vernalis_01.jpg?width=640",
+        flower: "Ірі (5–7 см), жылтыр алтын-сары, көп күлтелі күн тәрізді гүлдер.",
+        leaf: "Өте нәзік, қауырсынды тілімделген ашық жасыл шілтер жапырақтар.",
+        fruit: "Домалақ көп жаңғақша; бір орында ондаған жыл өседі.",
+        landscape: "Көктемгі бақтың ең жарқын алтын акценты; қызғалдақтармен тамаша үйлеседі."
+      },
+      {
+        id: 22,
+        kk: "Еділ жанаргүлі",
+        ru: "Адонис волжский",
+        en: "Volga Pheasant's Eye",
+        latin: "Adonis volgensis",
+        category: "II",
+        biome: "steppe",
+        tier: "ground",
+        height: "15–30 см",
+        months: [4, 5],
+        colorHex: "#FDE047",
+        svgType: "daisy",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Adonis_volgensis_01.jpg?width=640",
+        flower: "Ашық сары гүлдері тармақталған бұтақшалардың ұшында орналасады.",
+        leaf: "Түкті, үштік-қауырсынды тілімделген сұрғылт-жасыл жапырақтар.",
+        fruit: "Ілмек тұмсықты жаңғақша; құрғақ далаға бейімделген.",
+        landscape: "Құрғақшылыққа төзімді көктемгі рокарийлер мен табиғи дала бақтарында."
+      },
+      {
+        id: 23,
+        kk: "Бор жусаны",
+        ru: "Полынь солянковидная",
+        en: "Saltwort Wormwood",
+        latin: "Artemisia salsoloides",
+        category: "III",
+        biome: "chalk",
+        tier: "medium",
+        height: "30–60 см",
+        months: [7, 8],
+        colorHex: "#94A3B8",
+        svgType: "herb",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Artemisia_salsoloides_01.jpg?width=800",
+        flower: "Ұсақ сарғыш-қызғылт себетгүлдер сыпыртқы гүлшоғырға жиналған, хош иісті.",
+        leaf: "Көкшіл-күміс түсті, жіңішке таспа тәрізді жапырақтар.",
+        fruit: "Ұсақ тұқымша; сүректенген тамыр мойны арқылы қыстайды.",
+        landscape: "Заманауи күміс-сұр минималистік ландшафттар мен хош иісті (арома) бақтарда."
+      },
+      {
+        id: 24,
+        kk: "Жалпақжапырақты астрагал",
+        ru: "Астрагал широколистный",
+        en: "Broad-leaved Milkvetch",
+        latin: "Astragalus platyphyllus",
+        category: "III",
+        biome: "sand",
+        tier: "ground",
+        height: "15–30 см",
+        months: [5, 6],
+        colorHex: "#F59E0B",
+        svgType: "spike",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Astragalus_dasypogon_01.jpg?width=800",
+        flower: "Ашық сары түсті ірі гүлдер қысқа шашақ гүлшоғыр құрайды.",
+        leaf: "Дөңгелектеу, көкшіл-жасыл, балауыз өңезді жұп жапырақшалар.",
+        fruit: "Үлкен қабықты бұршаққап; құмды топырақты бекітеді.",
+        landscape: "Құмды беткейлер мен гравийлі бақтарда ерекше жапырақ текстурасы үшін."
+      },
+      {
+        id: 25,
+        kk: "Исет қотыроты (Скабиоза)",
+        ru: "Скабиоза исетская",
+        en: "Iset Scabious",
+        latin: "Scabiosa isetensis",
+        category: "III",
+        biome: "chalk",
+        tier: "medium",
+        height: "30–55 см",
+        months: [6, 7, 8],
+        colorHex: "#FEF08A",
+        svgType: "daisy",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Scabiosa_ochroleuca_01.jpg?width=640",
+        flower: "Крем-сары түсті нәзік, хош иісті шар тәрізді себетгүлдер.",
+        leaf: "Қауырсынды тілімделген сұрғылт-жасыл жапырақтар.",
+        fruit: "Қанатшалы тұқымша; көбелектер мен араларды тартады.",
+        landscape: "Жаз бойы гүлдейтін экологиялық (pollinator-friendly) миксбордерлерде."
+      },
+      {
+        id: 26,
+        kk: "Ақ тұңғиық",
+        ru: "Кувшинка белая",
+        en: "White Water Lily",
+        latin: "Nymphaea alba",
+        category: "II",
+        biome: "riparian",
+        tier: "ground",
+        height: "Су беті (10–20 см)",
+        months: [6, 7, 8],
+        colorHex: "#FFFFFF",
+        svgType: "lotus",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Nymphaea_alba_01.jpg?width=640",
+        flower: "Ірі (12–18 см), аппақ көп күлтелі, ортасы алтын-сары, нәзік хош иісті гүл.",
+        leaf: "Су бетінде қалқып тұратын ірі, дөңгелек, қою жасыл терілі жапырақтар.",
+        fruit: "Су астында пісетін шар тәрізді қорапша; тамырсабақ арқылы көбейеді.",
+        landscape: "Сәулеттік су айдындары мен табиғи тоғандардың басты інжу-маржаны."
+      },
+      {
+        id: 27,
+        kk: "Сары тұңғиық (Сары сугүл)",
+        ru: "Кубышка жёлтая",
+        en: "Yellow Water-lily",
+        latin: "Nuphar lutea",
+        category: "III",
+        biome: "riparian",
+        tier: "ground",
+        height: "Су беті (10–15 см)",
+        months: [6, 7, 8],
+        colorHex: "#EAB308",
+        svgType: "lotus",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Nuphar_lutea_01.jpg?width=640",
+        flower: "Шар тәрізді ашық сары гүлдер су бетінен сәл көтеріліп тұрады.",
+        leaf: "Жүрек тәрізді ірі қалқымалы жапырақтар суды қызып кетуден қорғайды.",
+        fruit: "Құмыра тәрізді шырынды жеміс; ағынды және тұйық суларға төзімді.",
+        landscape: "Био-тоғандар мен саябақ су арналарын табиғи тазарту және безендіру үшін."
+      },
+      {
+        id: 28,
+        kk: "Құмды салаубас (Мәңгігүл)",
+        ru: "Цмин песчаный (Бессмертник)",
+        en: "Dwarf Everlast",
+        latin: "Helichrysum arenarium",
+        category: "III",
+        biome: "sand",
+        tier: "ground",
+        height: "15–35 см",
+        months: [6, 7, 8],
+        colorHex: "#F59E0B",
+        svgType: "daisy",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Helichrysum_arenarium_01.jpg?width=640",
+        flower: "Құрғақ, жарқын қызғылт-сары шар тәрізді себетгүлдер кепкенде де түсін жоғалтпайды.",
+        leaf: "Ақ киіздей түкті, сопақша-таспа тәрізді күміс жапырақтар.",
+        fruit: "Айдаршалы ұсақ тұқымша; құмды топыраққа бейімделген.",
+        landscape: "Құрғақ құмды бақтарда және қысқы құрғақ гүл композицияларында."
+      },
+      {
+        id: 29,
+        kk: "Михельсон кермегі",
+        ru: "Кермек Михельсона",
+        en: "Michelson's Sea Lavender",
+        latin: "Limonium michelsonii",
+        category: "II",
+        biome: "sand",
+        tier: "medium",
+        height: "35–65 см",
+        months: [7, 8],
+        colorHex: "#8B5CF6",
+        svgType: "spike",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Limonium_gmelinii_01.jpg?width=640",
+        flower: "Күлгін-көк түсті шілтерлі қалқанша гүлшоғыры жаздың соңында бұлттай көрінеді.",
+        leaf: "Тамыр маңындағы ірі, терілі, көкшіл-жасыл розетка жапырақтар.",
+        fruit: "Қабықты дәнек; тұзды және құмды топырақтарға аса төзімді.",
+        landscape: "Шілде–Тамыз айларында бақшаға әуедей жеңіл күлгін тұман беретін акцент."
+      },
+      {
+        id: 30,
+        kk: "Мұғалжар ақбасы",
+        ru: "Наголоватка мугоджарская",
+        en: "Mugodzhar Jurinea",
+        latin: "Jurinea mugodsharica",
+        category: "I",
+        biome: "steppe",
+        tier: "medium",
+        height: "30–60 см",
+        months: [6, 7],
+        colorHex: "#EC4899",
+        svgType: "peony",
+        imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Jurinea_cyanoides_01.jpg?width=640",
+        flower: "Қанық алқызыл-күлгін ірі себетгүлдер ақ киіздей сабақтың ұшында орналасады.",
+        leaf: "Үсті қою жасыл, асты аппақ киіздей түкті қарама-қарсы реңкті жапырақтар.",
+        fruit: "Айдаршалы қырлы тұқымша; Мұғалжар тауларының тар эндемигі.",
+        landscape: "Ақтөбе флорасының мақтанышы — тастақты Мұғалжар рокарийлерінің басты символы."
+      }
+    ];
+
+    // =========================================================================
+    // 2. TRANSLATIONS (KAZAKH DEFAULT, RUSSIAN, ENGLISH)
+    // =========================================================================
+    const I18N = {
+      kk: {
+        brandSub: "Қызыл кітап & Ландшафт Атласы",
+        navCatalog: "30 Сирек Өсімдік",
+        navConstructor: "Ландшафт Конструкторы",
+        navCalendar: "Гүлдеу Күнтізбесі",
+        navQuiz: "Өзіңді Тексеру",
+        myGardenBtn: "Менің Гербарийім",
+        heroBadge: "Ақтөбе облысының эндемиктері мен реликтілері • ҚР Қызыл кітабы",
+        heroTitle: "Дала Мұрасын Заманауи Ландшафтқа Айналдыру",
+        heroSubtitle: "Мұғалжар тауларынан Борлы үстірттер мен Ырғыз-Торғай алқаптарына дейінгі Ақтөбе өңірінің Қызыл кітабына енген 30 сирек өсімдіктің цифрлық гербарийі. Экологиялық тепе-теңдікті сақтай отырып, дербес зерттеуші папкаңызды жинақтаңыз.",
+        ctaAtlas: "30 Өсімдік Атласы",
+        ctaConstructor: "Ландшафт Конструкторы",
+        ctaQuiz: "Білімді Тексеру",
+        biomeQuickLabel: "Экожүйе бойынша жылдам сүзгі (Биомдар):",
+        biomeChalk: "Борлы таулар (7)",
+        biomeSteppe: "Далалық алқаптар (13)",
+        biomeSand: "Құмды массивтер (4)",
+        biomeRiparian: "Ылғалды шалғындар мен су айдындары (6)",
+        profileBadge: "Цифрлық Зерттеуші Папкасы",
+        profileTitle: "Менің Цифрлық Гербарийім",
+        roleLabel: "Зерттеуші мәртебесі / бағыты:",
+        roleResearcher: "Ботаник / Зерттеуші",
+        roleArchitect: "Эко-сәулетші",
+        roleStudent: "Студент / Оқушы",
+        roleEco: "Табиғат қорғаушы",
+        regionLabel: "Экспедиция бағыты:",
+        regMugodzhar: "Мұғалжар таулары (Эндемиктер орталығы)",
+        regAktolagay: "Ақтолағай борлы үстірті",
+        regYrgyz: "Ырғыз-Торғай дала резерваты",
+        regUil: "Ойыл мен Қобда өзен аңғарлары",
+        statSaved: "Тіркелген үлгі",
+        statBio: "Биом қамтуы",
+        statRare: "I–II санат",
+        openProjectBtn: "Гербарий Папкасын Ашу",
+        catalogEyebrow: "Цифрлық Ботаникалық Мұрағат",
+        catalogTitle: "Ақтөбе Облысының 30 Сирек Өсімдігі",
+        catalogDesc: "Қазақстан Республикасының Қызыл кітабына енген Ақтөбе флорасының толық каталогы. Әр түрдің морфологиясы мен ландшафттық қолданылуын зерттеңіз.",
+        optAllCat: "Барлық санаттар (I–III)",
+        optCat1: "I санат — Жойылып бара жатқан",
+        optCat2: "II санат — Саны азайып бара жатқан",
+        optCat3: "III санат — Сирек кездесетін",
+        optAllBiome: "Барлық биомдар",
+        optChalk: "Борлы таулар",
+        optSteppe: "Далалық алқап",
+        optSand: "Құмды массив",
+        optRiparian: "Ылғалды шалғын / Су",
+        optAllTier: "Барлық қабаттар",
+        optTall: "1-қабат: Биік",
+        optMedium: "2-қабат: Орташа",
+        optGround: "3-қабат: Төменгі",
+        showingText: "Көрсетілуде:",
+        speciesUnit: "түр",
+        resetFiltersBtn: "Сүзгілерді тазалау",
+        constEyebrow: "Интерактивті Жобалау Студиясы",
+        constTitle: "Ландшафт Дизайны Конструкторы",
+        constDesc: "Учаскеңіздің топырақ құрамын, күн түсу режимін және сәулеттік стилін таңдаңыз — жүйе Ақтөбе флорасына бейімделген 3 қабатты үйлесімді композицияны құрастырып береді.",
+        soilLabel: "1. Топырақ және рельеф түрі",
+        soilChalk: "Борлы-әктасты беткей (Ақтолағай типі)",
+        soilSteppe: "Құмды-саздақ дала (Қара топырақ)",
+        soilRiparian: "Ылғалды өзен аңғары мен жағалау",
+        soilRocky: "Құрғақ тастақты Мұғалжар қырқасы",
+        sunLabel: "2. Микроклимат және жарық режимі",
+        sunFull: "Ашық күн",
+        sunPartial: "Жартылай көлеңке",
+        sunMoist: "Көлеңкелі-ылғалды",
+        styleLabel: "3. Ландшафт композициясының стилі",
+        styleRockery: "Табиғи дала рокарийі (Альпілік төбешік)",
+        styleEthno: "Минималистік этно-бақ (Монохромды текстура)",
+        styleMixborder: "Көпқабатты ботаникалық миксбордер",
+        compResultTag: "Ұсынылған 3-қабатты схема",
+        addAllCompBtn: "Бүкіл кешенді Гербарийге тіркеу",
+        tierDiagramLabel: "Кеңістіктік қабаттардың сәулеттік қимасы:",
+        agrotechTitle: "Агротехникалық кеңес:",
+        calEyebrow: "Маусымдық Динамика",
+        calTitle: "Фенологиялық Гүлдеу Күнтізбесі",
+        calDesc: "Сәуірден Тамызға дейінгі үздіксіз гүлдеу толқынын жоспарлаңыз. Айды таңдап, сол кезеңде гүлдейтін Қызыл кітап өсімдіктерін көріңіз.",
+        monthAll: "Үздіксіз гүлдеу (Барлық айлар)",
+        month4: "Сәуір (April)",
+        month5: "Мамыр (May)",
+        month6: "Маусым (June)",
+        month7: "Шілде (July)",
+        month8: "Тамыз (August)",
+        bloomingSpeciesLabel: "өсімдік белсенді",
+        quizEyebrow: "Интерактивті Эко-Аттестация",
+        quizTitle: "Өзіңді Тексеру: Ақтөбе Флорасы",
+        quizDesc: "Ақтөбе облысының Қызыл кітабына енген 30 өсімдік, олардың сиректік санаттары, биомдары және ландшафт сәулеті бойынша 20 сұрақтан өтіңіз.",
+        questionWord: "Сұрақ",
+        scoreWord: "Ұпай:",
+        nextQuestionBtn: "Келесі сұрақ →",
+        certBadge: "STEPPE HERBARIUM СЕРТИФИКАТЫ",
+        restartQuizBtn: "Тестті қайта тапсыру",
+        legalWarning: "⚠️ Ескерту: Сирек кездесетін өсімдіктерді табиғи ортадан қазып алуға заңмен тыйым салынған (ҚР ҚК 339-бабы). Ландшафтта тек арнайы ботаникалық питомниктерде көбейтілген сертификатталған көшеттер қолданылады.",
+        footerCopy: "Ақтөбе облысының сирек және эндемик өсімдіктерінің цифрлық атласы • 30 Қызыл кітап түрі",
+        drawerTitle: "Менің Цифрлық Гербарийім",
+        drawerRegion: "Экспедиция",
+        drawerCount: "Гербарий қоры",
+        drawerRare: "I–II санат",
+        drawerEthicalNote: "📖 Цифрлық тіркеу парағы: өсімдіктер табиғаттан жұлынбай, тек ғылыми бақылау және фото-фиксация негізінде каталогқа енгізіледі.",
+        clearGardenBtn: "Папканы тазалау",
+        exportPlanBtn: "Гербарий есебін көшіру",
+        detailsBtn: "Толығырақ",
+        addBtn: "+ Гербарийге",
+        addedBtn: "✓ Тіркелген"
+      },
+      ru: {
+        brandSub: "Красная книга & Ландшафтный Атлас",
+        navCatalog: "30 Редких Растений",
+        navConstructor: "Конструктор Ландшафта",
+        navCalendar: "Календарь Цветения",
+        navQuiz: "Проверь Себя",
+        myGardenBtn: "Мой Гербарий",
+        heroBadge: "Эндемики и реликты Актюбинской области • Красная книга РК",
+        heroTitle: "Превращая Степное Наследие в Современный Ландшафт",
+        heroSubtitle: "Цифровой гербарий 30 редких краснокнижных растений Актюбинской области — от гор Мугоджары до меловых плато Актулагай. Соберите собственное досье полевых наблюдений с сохранением биоразнообразия.",
+        ctaAtlas: "Атлас 30 Растений",
+        ctaConstructor: "Конструктор Ландшафта",
+        ctaQuiz: "Проверить Знания",
+        biomeQuickLabel: "Быстрый фильтр по экосистемам (Биомы):",
+        biomeChalk: "Меловые горы (7)",
+        biomeSteppe: "Степные равнины (13)",
+        biomeSand: "Песчаные массивы (4)",
+        biomeRiparian: "Влажные луга и водоёмы (6)",
+        profileBadge: "Досье Исследователя",
+        profileTitle: "Мой Цифровой Гербарий",
+        roleLabel: "Статус исследователя / цель:",
+        roleResearcher: "Ботаник / Исследователь",
+        roleArchitect: "Эко-архитектор",
+        roleStudent: "Студент / Школьник",
+        roleEco: "Защитник природы",
+        regionLabel: "Маршрут экспедиции:",
+        regMugodzhar: "Горы Мугоджары (Центр эндемизма)",
+        regAktolagay: "Меловое плато Актулагай",
+        regYrgyz: "Иргиз-Тургайский степной резерват",
+        regUil: "Речные долины Уила и Хобды",
+        statSaved: "Образцов в базе",
+        statBio: "Охват биомов",
+        statRare: "I–II категория",
+        openProjectBtn: "Открыть Папку Гербария",
+        catalogEyebrow: "Цифровой Ботанический Архив",
+        catalogTitle: "30 Редких Растений Актюбинской Области",
+        catalogDesc: "Полный каталог краснокнижной флоры региона. Изучите морфологию цветка, плодов, способы размножения и применение в ландшафтном дизайне.",
+        optAllCat: "Все категории (I–III)",
+        optCat1: "I категория — Исчезающие",
+        optCat2: "II категория — Сокращающиеся",
+        optCat3: "III категория — Редкие",
+        optAllBiome: "Все биомы",
+        optChalk: "Меловые горы",
+        optSteppe: "Степная равнина",
+        optSand: "Песчаный массив",
+        optRiparian: "Влажные луга / Вода",
+        optAllTier: "Все ярусы",
+        optTall: "1-й ярус: Высокие",
+        optMedium: "2-й ярус: Средние",
+        optGround: "3-й ярус: Почвопокровные",
+        showingText: "Показано:",
+        speciesUnit: "видов",
+        resetFiltersBtn: "Сбросить фильтры",
+        constEyebrow: "Интерактивная Студия Проектирования",
+        constTitle: "Конструктор Ландшафтного Дизайна",
+        constDesc: "Выберите тип почвы, освещённость и стиль композиции — система подберёт гармоничную 3-ярусную схему посадок из растений Актюбинской области.",
+        soilLabel: "1. Тип почвы и рельефа",
+        soilChalk: "Меловой-известняковый склон (тип Актулагай)",
+        soilSteppe: "Супесчано-суглинистая степь",
+        soilRiparian: "Влажная речная пойма и берег",
+        soilRocky: "Сухой каменистый склон Мугоджар",
+        sunLabel: "2. Микроклимат и освещённость",
+        sunFull: "Открытое солнце",
+        sunPartial: "Полутень",
+        sunMoist: "Тенисто-влажный",
+        styleLabel: "3. Стиль ландшафтной композиции",
+        styleRockery: "Природный степной рокарий",
+        styleEthno: "Минималистичный этно-сад",
+        styleMixborder: "Многоярусный ботанический миксбордер",
+        compResultTag: "Рекомендуемая 3-ярусная схема",
+        addAllCompBtn: "Записать комплекс в Гербарий",
+        tierDiagramLabel: "Архитектурный разрез ярусов посадки:",
+        agrotechTitle: "Агротехнический совет:",
+        calEyebrow: "Сезонная Динамика",
+        calTitle: "Фенологический Календарь Цветения",
+        calDesc: "Спланируйте волну непрерывного цветения с апреля по август. Выберите месяц, чтобы увидеть активные краснокнижные виды.",
+        monthAll: "Непрерывное цветение (Все месяцы)",
+        month4: "Апрель (April)",
+        month5: "Май (May)",
+        month6: "Июнь (June)",
+        month7: "Июль (July)",
+        month8: "Август (August)",
+        bloomingSpeciesLabel: "видов цветёт",
+        quizEyebrow: "Интерактивная Эко-Аттестация",
+        quizTitle: "Проверь Себя: Флора Актобе",
+        quizDesc: "Пройдите тест из 20 вопросов о 30 редких растениях Актюбинской области, категориях Красной книги, биомах и ландшафтном дизайне.",
+        questionWord: "Вопрос",
+        scoreWord: "Счёт:",
+        nextQuestionBtn: "Следующий вопрос →",
+        certBadge: "СЕРТИФИКАТ STEPPE HERBARIUM",
+        restartQuizBtn: "Пройти тест заново",
+        legalWarning: "⚠️ Внимание: Выкопка редких растений из природной среды строго запрещена законом (ст. 339 УК РК). В ландшафте используются только сертифицированные саженцы, выращенные в ботанических питомниках.",
+        footerCopy: "Цифровой атлас редких и эндемичных растений Актюбинской области • 30 видов Красной книги",
+        drawerTitle: "Мой Цифровой Гербарий",
+        drawerRegion: "Экспедиция",
+        drawerCount: "Фонд гербария",
+        drawerRare: "I–II кат.",
+        drawerEthicalNote: "📖 Цифровой гербарный лист: растения не изымаются из природы, а фиксируются в каталоге путём научного наблюдения и фотоучёта.",
+        clearGardenBtn: "Очистить папку",
+        exportPlanBtn: "Скопировать отчёт гербария",
+        detailsBtn: "Подробнее",
+        addBtn: "+ В гербарий",
+        addedBtn: "✓ В гербарии"
+      },
+      en: {
+        brandSub: "Red Book & Landscape Atlas",
+        navCatalog: "30 Rare Plants",
+        navConstructor: "Landscape Constructor",
+        navCalendar: "Blooming Calendar",
+        navQuiz: "Self-Check Quiz",
+        myGardenBtn: "My Herbarium",
+        heroBadge: "Endemics & Relicts of Aktobe Region • Red Book of Kazakhstan",
+        heroTitle: "Transforming Steppe Heritage into Living Landscape",
+        heroSubtitle: "A digital herbarium of 30 rare Red Book plants of Aktobe Region — from the Mugodzhar Mountains to the Aktolagay chalk plateaus. Compile your field research dossier while preserving biodiversity.",
+        ctaAtlas: "30 Plants Atlas",
+        ctaConstructor: "Landscape Constructor",
+        ctaQuiz: "Test Your Knowledge",
+        biomeQuickLabel: "Quick Ecosystem Filter (Biomes):",
+        biomeChalk: "Chalk Hills (7)",
+        biomeSteppe: "Steppe Plains (13)",
+        biomeSand: "Sand Massifs (4)",
+        biomeRiparian: "Riparian Meadows & Waters (6)",
+        profileBadge: "Researcher Dossier",
+        profileTitle: "My Digital Herbarium",
+        roleLabel: "Researcher role / focus:",
+        roleResearcher: "Botanist / Researcher",
+        roleArchitect: "Eco-Architect",
+        roleStudent: "Student / Scholar",
+        roleEco: "Conservationist",
+        regionLabel: "Expedition route:",
+        regMugodzhar: "Mugodzhar Mountains (Endemic Hub)",
+        regAktolagay: "Aktolagay Chalk Plateau",
+        regYrgyz: "Yrgyz-Torgay Steppe Reserve",
+        regUil: "Uil & Khobda River Valleys",
+        statSaved: "Logged Sheets",
+        statBio: "Biome Coverage",
+        statRare: "Cat. I–II Rare",
+        openProjectBtn: "Open Herbarium Dossier",
+        catalogEyebrow: "Digital Botanical Archive",
+        catalogTitle: "30 Rare Red Book Plants of Aktobe",
+        catalogDesc: "Complete catalog of Aktobe's protected flora. Explore flower morphology, seed propagation, and architectural landscape applications.",
+        optAllCat: "All Categories (I–III)",
+        optCat1: "Category I — Endangered",
+        optCat2: "Category II — Declining",
+        optCat3: "Category III — Rare",
+        optAllBiome: "All Biomes",
+        optChalk: "Chalk Hills",
+        optSteppe: "Steppe Plains",
+        optSand: "Sand Massifs",
+        optRiparian: "Riparian / Aquatic",
+        optAllTier: "All Tiers",
+        optTall: "Tier 1: Tall Accents",
+        optMedium: "Tier 2: Mid-height Core",
+        optGround: "Tier 3: Groundcover",
+        showingText: "Showing:",
+        speciesUnit: "species",
+        resetFiltersBtn: "Reset filters",
+        constEyebrow: "Interactive Design Studio",
+        constTitle: "Landscape Design Constructor",
+        constDesc: "Select soil type, sun exposure, and architectural style — the studio generates a 3-tier planting composition tailored to Aktobe's native flora.",
+        soilLabel: "1. Soil & Relief Type",
+        soilChalk: "Chalk-limestone slope (Aktolagay type)",
+        soilSteppe: "Sandy-loam steppe",
+        soilRiparian: "Moist river valley & shoreline",
+        soilRocky: "Dry rocky Mugodzhar ridge",
+        sunLabel: "2. Microclimate & Light Exposure",
+        sunFull: "Full Sun",
+        sunPartial: "Partial Shade",
+        sunMoist: "Shady & Moist",
+        styleLabel: "3. Landscape Composition Style",
+        styleRockery: "Natural Steppe Rockery",
+        styleEthno: "Minimalist Ethno-Garden",
+        styleMixborder: "Multi-Tier Botanical Mixborder",
+        compResultTag: "Recommended 3-Tier Scheme",
+        addAllCompBtn: "Log Entire Complex to Herbarium",
+        tierDiagramLabel: "Architectural Cross-Section of Planting Tiers:",
+        agrotechTitle: "Agrotechnical Tip:",
+        calEyebrow: "Seasonal Dynamics",
+        calTitle: "Phenological Blooming Calendar",
+        calDesc: "Plan a continuous wave of blooms from April to August. Select a month to highlight active Red Book species.",
+        monthAll: "Continuous Bloom (All Months)",
+        month4: "April",
+        month5: "May",
+        month6: "June",
+        month7: "July",
+        month8: "August",
+        bloomingSpeciesLabel: "species blooming",
+        quizEyebrow: "Interactive Eco-Assessment",
+        quizTitle: "Self-Check Quiz: Aktobe Flora",
+        quizDesc: "Take a 20-question quiz covering all 30 Red Book species of Aktobe Region, conservation categories, soil biomes, and landscape design.",
+        questionWord: "Question",
+        scoreWord: "Score:",
+        nextQuestionBtn: "Next Question →",
+        certBadge: "STEPPE HERBARIUM CERTIFICATE",
+        restartQuizBtn: "Retake Quiz",
+        legalWarning: "⚠️ Warning: Digging up rare plants from the wild is strictly prohibited by law (Art. 339 of the Criminal Code of RK). Only certified nursery-propagated seedlings may be used in landscaping.",
+        footerCopy: "Digital Atlas of Rare & Endemic Plants of Aktobe Region • 30 Red Book Species",
+        drawerTitle: "My Digital Herbarium",
+        drawerRegion: "Expedition",
+        drawerCount: "Specimens",
+        drawerRare: "Cat. I–II",
+        drawerEthicalNote: "📖 Digital Herbarium Sheet: species are never harvested from the wild; entries represent non-invasive field observation and conservation logging.",
+        clearGardenBtn: "Clear Dossier",
+        exportPlanBtn: "Copy Herbarium Report",
+        detailsBtn: "Details",
+        addBtn: "+ Herbarium",
+        addedBtn: "✓ Logged"
+      }
+    };
+
+    // =========================================================================
+    // 10. PERSONALIZED DIGITAL HERBARIUM DRAWER & PROFILE MANAGEMENT
+    // =========================================================================
+    let currentLang = 'kk';
+    let userPersona = localStorage.getItem('aktobe_herbarium_persona') || 'researcher';
+    let userRegion = localStorage.getItem('aktobe_herbarium_region') || 'mugodzhar';
+    let savedGarden = JSON.parse(localStorage.getItem('aktobe_herbarium_garden') || '[]');
+    let customPlantPhotos = JSON.parse(localStorage.getItem('aktobe_herbarium_custom_photos') || '{}');
+    let constructorState = { soil: 'chalk', sun: 'full', style: 'rockery' };
+    let selectedCalendarMonth = 'all';
+
+    // =========================================================================
+    // 3. REAL BOTANICAL PHOTO RESOLVER & CUSTOM UPLOAD HELPERS
+    // =========================================================================
+    const wikiPhotoCache = {};
+
+    function getPlantImageSrc(plant) {
+      if (customPlantPhotos[plant.id]) return customPlantPhotos[plant.id];
+      return plant.imageUrl;
+    }
+
+    async function handleRealPhotoFallback(imgEl) {
+      if (!imgEl || imgEl.dataset.fallbackTried === 'true') return;
+      imgEl.dataset.fallbackTried = 'true';
+      const query = imgEl.dataset.wikiQuery;
+      if (!query) return;
+
+      try {
+        if (wikiPhotoCache[query]) {
+          imgEl.src = wikiPhotoCache[query];
+          return;
+        }
+        const genus = query.split(' ')[0];
+        const url = `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(genus + ' plant')}&gsrlimit=4&prop=pageimages&pithumbsize=640&format=json&origin=*`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
+        const withThumb = pages.find(pg => pg.thumbnail && pg.thumbnail.source);
+        if (withThumb) {
+          wikiPhotoCache[query] = withThumb.thumbnail.source;
+          imgEl.src = withThumb.thumbnail.source;
+        }
+      } catch (err) {
+        // Keep clean container background if offline
+      }
+    }
+
+    function handleCustomPhotoUpload(plantId, inputEl) {
+      const file = inputEl && inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          customPlantPhotos[plantId] = e.target.result;
+          localStorage.setItem('aktobe_herbarium_custom_photos', JSON.stringify(customPlantPhotos));
+          renderCatalog();
+          renderCalendar();
+          renderConstructorResult();
+          renderGardenDrawer();
+          openPlantModal(plantId);
+          showToast('Өсімдіктің жаңа фотосуреті сәтті сақталды!');
+        } catch (err) {
+          showToast('Фото өлшемі тым үлкен, кішірек файл таңдаңыз');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // =========================================================================
+    // 4. CATALOG RENDERING, FILTERING & DETAIL MODAL
+    // =========================================================================
+    function quickFilterBiome(biome) {
+      const biomeSelect = document.getElementById('biome-filter');
+      if (biomeSelect) biomeSelect.value = biome;
+      applyFilters();
+      const catalogEl = document.getElementById('catalog');
+      if (catalogEl) catalogEl.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetFilters() {
+      const s = document.getElementById('search-input');
+      const c = document.getElementById('category-filter');
+      const b = document.getElementById('biome-filter');
+      const t = document.getElementById('tier-filter');
+      if (s) s.value = '';
+      if (c) c.value = 'all';
+      if (b) b.value = 'all';
+      if (t) t.value = 'all';
+      renderCatalog();
+    }
+
+    function applyFilters() {
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('plants-grid');
+      if (!grid) return;
+
+      const query = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+      const cat = document.getElementById('category-filter')?.value || 'all';
+      const biome = document.getElementById('biome-filter')?.value || 'all';
+      const tier = document.getElementById('tier-filter')?.value || 'all';
+
+      const filtered = PLANTS_DB.filter(p => {
+        const matchQuery = !query ||
+          p.kk.toLowerCase().includes(query) ||
+          p.ru.toLowerCase().includes(query) ||
+          p.en.toLowerCase().includes(query) ||
+          p.latin.toLowerCase().includes(query);
+        const matchCat = cat === 'all' || p.category === cat;
+        const matchBiome = biome === 'all' || p.biome === biome;
+        const matchTier = tier === 'all' || p.tier === tier;
+        return matchQuery && matchCat && matchBiome && matchTier;
+      });
+
+      const countEl = document.getElementById('visible-count');
+      if (countEl) countEl.textContent = filtered.length;
+
+      const dict = I18N[currentLang] || I18N.kk;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-14 px-4 bg-velvet/60 border border-dashed border-brass/30 rounded-3xl">
+            <p class="font-editorial text-2xl text-parchment mb-2">Сүзгі бойынша өсімдік табылмады</p>
+            <button onclick="resetFilters()" class="mt-2 px-5 py-2.5 rounded-xl bg-terracotta text-obsidian text-xs font-bold">
+              ${dict.resetFiltersBtn}
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const isSaved = savedGarden.includes(p.id);
+        const catBadgeColor = p.category === 'I'
+          ? 'bg-red-950/90 text-red-200 border-red-400/50'
+          : p.category === 'II'
+            ? 'bg-amber-950/90 text-amber-200 border-amber-400/50'
+            : 'bg-emerald-950/90 text-emerald-200 border-emerald-400/50';
+
+        const monthNames = p.months.map(m => ({ 4: 'Сәу', 5: 'Мам', 6: 'Мау', 7: 'Шіл', 8: 'Там' }[m])).join('–');
+
+        return `
+          <article class="card-hover bg-velvet border border-brass/25 rounded-3xl overflow-hidden flex flex-col justify-between">
+            <div>
+              <!-- Real Botanical Photo Header -->
+              <div onclick="openPlantModal(${p.id})" class="cursor-pointer relative h-52 bg-obsidian overflow-hidden group">
+                <img src="${getPlantImageSrc(p)}" data-wiki-query="${p.latin}" alt="${p[currentLang] || p.kk}" loading="lazy" onerror="handleRealPhotoFallback(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-velvet via-transparent to-obsidian/40"></div>
+                <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold border backdrop-blur-md ${catBadgeColor}">
+                    ${p.category} санат
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-obsidian/80 text-parchment border border-brass/30 backdrop-blur-md">
+                    №${String(p.id).padStart(2, '0')}
+                  </span>
+                </div>
+                <div class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-[11px] font-semibold text-parchment/90">
+                  <span class="px-2.5 py-0.5 rounded-md bg-obsidian/75 backdrop-blur-xs border border-brass/20">${getBiomeLabel(p.biome)}</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-obsidian/75 backdrop-blur-xs border border-brass/20">✿ ${monthNames}</span>
+                </div>
+              </div>
+
+              <!-- Card Text Content -->
+              <div class="p-5 pb-3">
+                <h3 onclick="openPlantModal(${p.id})" class="cursor-pointer font-editorial text-2xl font-bold text-parchment hover:text-terracotta transition-colors leading-snug">
+                  ${p[currentLang] || p.kk}
+                </h3>
+                <p class="text-xs italic text-brass/90 mt-0.5">${p.latin}</p>
+                <p class="text-xs text-sage leading-relaxed mt-3 line-clamp-2">
+                  ${p.flower}
+                </p>
+              </div>
+            </div>
+
+            <!-- Card Footer Actions -->
+            <div class="px-5 pb-5 pt-3 flex items-center justify-between gap-2.5 border-t border-brass/10 mt-2">
+              <button onclick="openPlantModal(${p.id})" class="flex-1 py-2.5 px-3 rounded-xl bg-obsidian/80 hover:bg-velvetLight border border-brass/25 text-parchment text-xs font-semibold transition-colors">
+                ${dict.detailsBtn}
+              </button>
+              <button onclick="toggleGardenPlant(${p.id})" class="py-2.5 px-3.5 rounded-xl text-xs font-bold transition-colors ${isSaved ? 'bg-emerald-700/90 text-white' : 'bg-terracotta hover:bg-terracottaDark text-obsidian'}">
+                ${isSaved ? dict.addedBtn : dict.addBtn}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openPlantModal(id) {
+      const p = PLANTS_DB.find(item => item.id === id);
+      const modal = document.getElementById('plant-modal');
+      const content = document.getElementById('modal-content');
+      if (!p || !modal || !content) return;
+
+      const isSaved = savedGarden.includes(p.id);
+      const dict = I18N[currentLang] || I18N.kk;
+      const monthNames = p.months.map(m => ({ 4: 'Сәуір', 5: 'Мамыр', 6: 'Маусым', 7: 'Шілде', 8: 'Тамыз' }[m])).join(', ');
+
+      content.innerHTML = `
+        <div class="space-y-6">
+          <div class="relative h-64 sm:h-72 rounded-2xl overflow-hidden bg-obsidian border border-brass/40">
+            <img src="${getPlantImageSrc(p)}" data-wiki-query="${p.latin}" alt="${p[currentLang] || p.kk}" onerror="handleRealPhotoFallback(this)" class="w-full h-full object-cover" />
+            <div class="absolute bottom-3 right-3">
+              <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-obsidian/85 hover:bg-terracotta text-parchment hover:text-obsidian border border-brass/40 text-xs font-bold transition-colors inline-flex items-center gap-1.5 backdrop-blur-md">
+                <span>📷 Өз фотосын жүктеу</span>
+                <input type="file" accept="image/*" onchange="handleCustomPhotoUpload(${p.id}, this)" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-ink/15 pb-4">
+            <div>
+              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-terracottaDark mb-1">
+                <span>ҚР Қызыл кітабы • ${p.category} санат</span>
+                <span>•</span>
+                <span>${getBiomeLabel(p.biome)}</span>
+              </div>
+              <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-ink">${p[currentLang] || p.kk}</h2>
+              <p class="text-sm italic text-ink/70 mt-0.5">${p.latin} — ${p.ru} / ${p.en}</p>
+            </div>
+            <button onclick="toggleGardenPlant(${p.id}); openPlantModal(${p.id});" class="px-5 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors ${isSaved ? 'bg-emerald-700 text-white' : 'bg-ink text-parchment hover:bg-velvet'}">
+              ${isSaved ? dict.addedBtn : dict.addBtn}
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-parchmentDark/70 border border-ink/10">
+              <span class="text-ink/60 block">Биіктігі:</span>
+              <strong class="text-ink text-sm">${p.height}</strong>
+            </div>
+            <div class="p-3 rounded-xl bg-parchmentDark/70 border border-ink/10">
+              <span class="text-ink/60 block">Гүлдеу кезеңі:</span>
+              <strong class="text-ink text-sm">${monthNames}</strong>
+            </div>
+            <div class="p-3 rounded-xl bg-parchmentDark/70 border border-ink/10 col-span-2 sm:col-span-1">
+              <span class="text-ink/60 block">Ярус қабаты:</span>
+              <strong class="text-ink text-sm">${p.tier === 'tall' ? '1-қабат (Биік)' : p.tier === 'medium' ? '2-қабат (Орташа)' : '3-қабат (Төменгі)'}</strong>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-sm text-ink/90 leading-relaxed">
+            <div class="p-3.5 rounded-2xl bg-white/60 border border-ink/10">
+              <strong class="text-ink block mb-0.5">🌸 Гүл құрылысы мен түсі:</strong>
+              ${p.flower}
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/60 border border-ink/10">
+              <strong class="text-ink block mb-0.5">🍃 Жапырақ ерекшелігі:</strong>
+              ${p.leaf}
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/60 border border-ink/10">
+              <strong class="text-ink block mb-0.5">🌱 Жемісі мен көбеюі:</strong>
+              ${p.fruit}
+            </div>
+            <div class="p-3.5 rounded-2xl bg-terracotta/15 border border-terracotta/40">
+              <strong class="text-terracottaDark block mb-0.5">🏛️ Ландшафтта қолданылуы:</strong>
+              ${p.landscape}
+            </div>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePlantModal() {
+      const modal = document.getElementById('plant-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 5. LANDSCAPE DESIGN CONSTRUCTOR ENGINE
+    // =========================================================================
+    function selectConstructorOption(key, val) {
+      constructorState[key] = val;
+      const btnClass = key === 'soil' ? '.const-soil-btn' : key === 'sun' ? '.const-sun-btn' : '.const-style-btn';
+      document.querySelectorAll(btnClass).forEach(btn => {
+        if (btn.dataset.val === val) {
+          btn.classList.add('border-terracotta', 'bg-terracotta/15', 'text-parchment');
+          btn.classList.remove('border-brass/20', 'bg-obsidian/60', 'text-sage');
+        } else {
+          btn.classList.remove('border-terracotta', 'bg-terracotta/15', 'text-parchment');
+          btn.classList.add('border-brass/20', 'bg-obsidian/60', 'text-sage');
+        }
+      });
+      renderConstructorResult();
+    }
+
+    function getRecommendedComposition() {
+      const { soil, sun, style } = constructorState;
+      const presets = {
+        chalk: {
+          title: "Борлы-Әктасты Беткей Рокарийі (Ақтолағай)",
+          ids: [9, 15, 7],
+          advice: "Отырғызу тығыздығы: 1 м² ауданға 5–7 дана. Дренаж қабаты ретінде ұсақталған бор тасы мен өзен құмын (3:1) қолданыңыз."
+        },
+        steppe: {
+          title: "Дәстүрлі Ақтөбе Дала Миксбордері",
+          ids: [14, 16, 1],
+          advice: "Көктемгі қызғалдақтар мен жаздық қауырсынды боз үйлесімі сәуірден шілдеге дейін сәндік динамика береді. Артық суаруды қажет етпейді."
+        },
+        riparian: {
+          title: "Ылғалды Өзен Аңғары мен Био-Тоған Кешені",
+          ids: [8, 18, 26],
+          advice: "Жағалау аймағына кәдімгі емен мен шолпаншаш, ал су айдынының 40–60 см тереңдігіне ақ тұңғиық тамырсабағы отырғызылады."
+        },
+        rocky: {
+          title: "Мұғалжар Тастақты Эндемиктер Композициясы",
+          ids: [9, 30, 11],
+          advice: "Ірі гранит және тақтатас үйінділерінің арасына қиыршық тасты мульча төсеп, 1-қабатқа реликті қарағай, ортасына Мұғалжар ақбасын орналастырыңыз."
+        }
+      };
+
+      const base = presets[soil] || presets.chalk;
+      let ids = [...base.ids];
+      if (sun === 'partial' && soil !== 'riparian') ids[1] = 13;
+      if (sun === 'moist' && soil !== 'riparian') ids[2] = 19;
+      if (style === 'ethno' && soil === 'chalk') ids = [9, 23, 6];
+
+      return { title: base.title, ids, advice: base.advice };
+    }
+
+    function renderConstructorResult() {
+      const comp = getRecommendedComposition();
+      const titleEl = document.getElementById('comp-title');
+      const tiersEl = document.getElementById('constructor-tiers');
+      const adviceEl = document.getElementById('comp-advice');
+
+      if (titleEl) titleEl.textContent = comp.title;
+      if (adviceEl) adviceEl.textContent = comp.advice;
+      if (!tiersEl) return;
+
+      const tierNames = [
+        "1-ҚАБАТ • БИІК ДОМИНАНТ",
+        "2-ҚАБАТ • ОРТАҢҒЫ ЯДРО",
+        "3-ҚАБАТ • ТӨМЕНГІ ЖАМЫЛҒЫ"
+      ];
+
+      tiersEl.innerHTML = comp.ids.map((id, idx) => {
+        const p = PLANTS_DB.find(item => item.id === id);
+        if (!p) return '';
+        const isSaved = savedGarden.includes(p.id);
+        return `
+          <div class="bg-white/75 border border-ink/10 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-12 rounded-xl bg-obsidian border border-brass/50 flex items-center justify-center shrink-0 overflow-hidden">
+                <img src="${getPlantImageSrc(p)}" data-wiki-query="${p.latin}" alt="${p[currentLang] || p.kk}" loading="lazy" onerror="handleRealPhotoFallback(this)" class="w-full h-full object-cover" />
+              </div>
+              <div class="min-w-0">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-terracottaDark block">${tierNames[idx]} • ${p.height}</span>
+                <div class="font-editorial text-xl font-bold text-ink truncate">${p[currentLang] || p.kk} <span class="text-xs font-sans italic font-normal text-ink/60">(${p.latin})</span></div>
+              </div>
+            </div>
+            <button onclick="toggleGardenPlant(${p.id}); renderConstructorResult();" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 transition-colors ${isSaved ? 'bg-emerald-700 text-white' : 'bg-ink text-parchment hover:bg-velvet'}">
+              ${isSaved ? '✓' : '+'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. LANGUAGE, BIOME LABELS, TOAST & PERSONALIZED HERBARIUM FUNCTIONS
+    // =========================================================================
+    const REGION_NAMES = {
+      kk: {
+        mugodzhar: "Мұғалжар таулары",
+        aktolagay: "Ақтолағай борлы үстірті",
+        yrgyz: "Ырғыз-Торғай резерваты",
+        uil: "Ойыл–Қобда аңғарлары"
+      },
+      ru: {
+        mugodzhar: "Горы Мугоджары",
+        aktolagay: "Меловое плато Актулагай",
+        yrgyz: "Иргиз-Тургайский резерват",
+        uil: "Долины Уила и Хобды"
+      },
+      en: {
+        mugodzhar: "Mugodzhar Mountains",
+        aktolagay: "Aktolagay Chalk Plateau",
+        yrgyz: "Yrgyz-Torgay Reserve",
+        uil: "Uil & Khobda Valleys"
+      }
+    };
+
+    function getBiomeLabel(biome) {
+      const labels = {
+        kk: { chalk: "Борлы таулар", steppe: "Далалық алқап", sand: "Құмды массив", riparian: "Ылғалды шалғын / Су" },
+        ru: { chalk: "Меловые горы", steppe: "Степная равнина", sand: "Песчаный массив", riparian: "Влажные луга / Вода" },
+        en: { chalk: "Chalk Hills", steppe: "Steppe Plains", sand: "Sand Massifs", riparian: "Riparian / Aquatic" }
+      };
+      return (labels[currentLang] && labels[currentLang][biome]) || biome;
+    }
+
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3000);
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const dict = I18N[lang] || I18N.kk;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        if (btn.id === `lang-${lang}`) {
+          btn.classList.add('bg-terracotta', 'text-obsidian');
+          btn.classList.remove('text-sage');
+        } else {
+          btn.classList.remove('bg-terracotta', 'text-obsidian');
+          btn.classList.add('text-sage');
+        }
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      const searchInput = document.getElementById('search-input');
+      if (searchInput) {
+        searchInput.placeholder = lang === 'ru'
+          ? 'Поиск по русскому или латинскому названию...'
+          : lang === 'en'
+            ? 'Search by English or Latin name...'
+            : 'Қазақша немесе латынша атауын іздеу...';
+      }
+
+      updateRegion(userRegion);
+      setPersona(userPersona);
+      renderCatalog();
+      renderConstructorResult();
+      renderCalendar();
+      renderGardenDrawer();
+    }
+
+    function setPersona(role) {
+      userPersona = role;
+      localStorage.setItem('aktobe_herbarium_persona', role);
+
+      document.querySelectorAll('.persona-btn').forEach(btn => {
+        if (btn.dataset.persona === role) {
+          btn.classList.add('bg-terracotta/15', 'border-terracotta', 'text-parchment');
+          btn.classList.remove('border-brass/20', 'bg-obsidian/50', 'text-sage');
+        } else {
+          btn.classList.remove('bg-terracotta/15', 'border-terracotta', 'text-parchment');
+          btn.classList.add('border-brass/20', 'bg-obsidian/50', 'text-sage');
+        }
+      });
+
+      const dict = I18N[currentLang] || I18N.kk;
+      const roleKeyMap = {
+        researcher: dict.roleResearcher,
+        architect: dict.roleArchitect,
+        student: dict.roleStudent,
+        eco: dict.roleEco
+      };
+      const drawerPersona = document.getElementById('drawer-persona-label');
+      if (drawerPersona) drawerPersona.textContent = roleKeyMap[role] || dict.roleResearcher;
+    }
+
+    function updateRegion(regionVal) {
+      userRegion = regionVal;
+      localStorage.setItem('aktobe_herbarium_region', regionVal);
+      const label = (REGION_NAMES[currentLang] && REGION_NAMES[currentLang][regionVal]) || regionVal;
+      const heroDisplay = document.getElementById('region-display');
+      const drawerDisplay = document.getElementById('drawer-region-val');
+      if (heroDisplay) heroDisplay.textContent = label;
+      if (drawerDisplay) drawerDisplay.textContent = label;
+    }
+
+    function toggleGardenDrawer(open) {
+      const drawer = document.getElementById('garden-drawer');
+      if (!drawer) return;
+      if (open) {
+        renderGardenDrawer();
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function toggleGardenPlant(id) {
+      const idx = savedGarden.indexOf(id);
+      const plant = PLANTS_DB.find(p => p.id === id);
+      if (idx === -1) {
+        savedGarden.push(id);
+        if (plant) showToast(`«${plant[currentLang] || plant.kk}» гербарий папкасына тіркелді`);
+      } else {
+        savedGarden.splice(idx, 1);
+        if (plant) showToast(`«${plant[currentLang] || plant.kk}» гербарий папкасынан алынды`);
+      }
+      saveGardenState();
+      renderCatalog();
+    }
+
+    function saveGardenState() {
+      localStorage.setItem('aktobe_herbarium_garden', JSON.stringify(savedGarden));
+      updatePersonalizationStats();
+      renderGardenDrawer();
+    }
+
+    function updatePersonalizationStats() {
+      const savedPlants = PLANTS_DB.filter(p => savedGarden.includes(p.id));
+      const uniqueBiomes = new Set(savedPlants.map(p => p.biome));
+      const rareCount = savedPlants.filter(p => p.category === 'I' || p.category === 'II').length;
+
+      const badge = document.getElementById('garden-count-badge');
+      const heroSaved = document.getElementById('hero-saved-count');
+      const heroBio = document.getElementById('hero-biodiversity-score');
+      const heroRare = document.getElementById('hero-bloom-months');
+      const drawerCount = document.getElementById('drawer-count-val');
+      const drawerRare = document.getElementById('drawer-rare-val');
+
+      if (badge) badge.textContent = savedGarden.length;
+      if (heroSaved) heroSaved.textContent = savedGarden.length;
+      if (heroBio) heroBio.textContent = `${uniqueBiomes.size}/4`;
+      if (heroRare) heroRare.textContent = rareCount;
+      if (drawerCount) drawerCount.textContent = savedGarden.length;
+      if (drawerRare) drawerRare.textContent = rareCount;
+    }
+
+    function renderGardenDrawer() {
+      const listEl = document.getElementById('garden-list');
+      if (!listEl) return;
+
+      if (savedGarden.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-10 px-4 border border-dashed border-brass/30 rounded-2xl bg-obsidian/40">
+            <p class="font-editorial text-xl text-parchment mb-1">Гербарий папкасы әзірге бос</p>
+            <p class="text-xs text-sage">Каталогтан немесе конструктордан сирек өсімдіктерді таңдап, «+ Гербарийге» батырмасын басыңыз.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = savedGarden.map((id, index) => {
+        const p = PLANTS_DB.find(item => item.id === id);
+        if (!p) return '';
+        return `
+          <div class="bg-obsidian/80 border border-brass/20 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-velvet border border-brass/40 flex items-center justify-center shrink-0 relative overflow-hidden">
+                <img src="${getPlantImageSrc(p)}" data-wiki-query="${p.latin}" alt="${p[currentLang] || p.kk}" loading="lazy" onerror="handleRealPhotoFallback(this)" class="w-full h-full object-cover" />
+              </div>
+              <div class="min-w-0">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-terracotta block">№${index + 1} • ${p.category} санат</span>
+                <div class="text-sm font-bold text-parchment truncate">${p[currentLang] || p.kk}</div>
+                <div class="text-[11px] italic text-sage truncate">${p.latin}</div>
+              </div>
+            </div>
+            <button onclick="toggleGardenPlant(${p.id})" class="w-8 h-8 rounded-lg bg-velvetLight hover:bg-red-900/70 text-sage hover:text-red-200 text-xs font-bold shrink-0 transition-colors" title="Жою">
+              ✕
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function clearGarden() {
+      savedGarden = [];
+      saveGardenState();
+      renderCatalog();
+      renderConstructorResult();
+      showToast('Гербарий папкасы тазаланды');
+    }
+
+    function copyGardenPlan() {
+      const regionName = (REGION_NAMES[currentLang] && REGION_NAMES[currentLang][userRegion]) || userRegion;
+      const lines = [
+        `STEPPE HERBARIUM · АҚТӨБЕ — Цифрлық Гербарий Есебі`,
+        `Экспедиция аймағы: ${regionName}`,
+        `Тіркелген түрлер саны: ${savedGarden.length} / 30`,
+        `----------------------------------------`
+      ];
+
+      savedGarden.forEach((id, i) => {
+        const p = PLANTS_DB.find(item => item.id === id);
+        if (p) {
+          lines.push(`${i + 1}. ${p.kk} (${p.latin}) — ${p.category} санат | ${getBiomeLabel(p.biome)}`);
+        }
+      });
+
+      if (savedGarden.length === 0) {
+        lines.push(`(Гербарий папкасында әзірге тіркелген өсімдіктер жоқ)`);
+      }
+
+      const textArea = document.createElement('textarea');
+      textArea.value = lines.join('\n');
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Гербарий есебі алмасу буферіне көшірілді!');
+      } catch (err) {
+        showToast('Көшіру сәтсіз аяқталды');
+      }
+      document.body.removeChild(textArea);
+    }
+
+    function addCompositionToGarden() {
+      const comp = getRecommendedComposition();
+      let addedCount = 0;
+      comp.ids.forEach(id => {
+        if (!savedGarden.includes(id)) {
+          savedGarden.push(id);
+          addedCount++;
+        }
+      });
+      saveGardenState();
+      renderCatalog();
+      renderConstructorResult();
+      showToast(addedCount > 0 ? `Кешендегі ${addedCount} өсімдік Гербарий папкасына тіркелді!` : "Бұл өсімдіктер гербарий папкасында бар");
+    }
+
+    function selectMonth(month) {
+      selectedCalendarMonth = month;
+      document.querySelectorAll('.month-btn').forEach(btn => {
+        if (btn.dataset.month === month) {
+          btn.classList.add('bg-terracotta', 'text-obsidian', 'font-bold');
+          btn.classList.remove('bg-velvet', 'border', 'border-brass/25', 'text-parchment');
+        } else {
+          btn.classList.remove('bg-terracotta', 'text-obsidian', 'font-bold');
+          btn.classList.add('bg-velvet', 'border', 'border-brass/25', 'text-parchment');
+        }
+      });
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById('calendar-grid');
+      if (!grid) return;
+
+      const list = selectedCalendarMonth === 'all'
+        ? PLANTS_DB
+        : PLANTS_DB.filter(p => p.months.includes(parseInt(selectedCalendarMonth, 10)));
+
+      const countEl = document.getElementById('calendar-match-count');
+      if (countEl) countEl.textContent = list.length;
+
+      grid.innerHTML = list.map(p => {
+        const monthDots = [4, 5, 6, 7, 8].map(m => {
+          const active = p.months.includes(m);
+          const mLabel = { 4: 'IV', 5: 'V', 6: 'VI', 7: 'VII', 8: 'VIII' }[m];
+          return `<span class="px-2 py-0.5 rounded text-[10px] font-bold ${active ? 'bg-terracotta text-obsidian' : 'bg-obsidian text-sage/40'}">${mLabel}</span>`;
+        }).join('');
+
+        return `
+          <div onclick="openPlantModal(${p.id})" class="cursor-pointer bg-velvet hover:border-terracotta border border-brass/20 rounded-2xl p-3.5 flex items-center justify-between gap-3 transition-all">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-12 rounded-xl bg-obsidian border border-brass/40 flex items-center justify-center shrink-0 overflow-hidden">
+                <img src="${getPlantImageSrc(p)}" data-wiki-query="${p.latin}" alt="${p[currentLang] || p.kk}" loading="lazy" onerror="handleRealPhotoFallback(this)" class="w-full h-full object-cover" />
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-parchment truncate">${p[currentLang] || p.kk}</div>
+                <div class="text-[11px] italic text-sage truncate">${p.latin}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              ${monthDots}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 12. 20-QUESTION SELF-CHECK QUIZ ENGINE
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      {
+        q: "Ақтөбе облысында кездесетін қай өсімдік ҚР Қызыл кітабының I санатына (жойылып бара жатқан түр) жатады және тек Мұғалжар тауларында өсетін тар эндемик?",
+        options: ["Мұғалжар ақбасы (Jurinea mugodsharica)", "Шренк қызғалдағы (Tulipa schrenkii)", "Қауырсынды боз (Stipa pennata)", "Бор сиякөгі (Linaria cretacea)"],
+        answer: 0,
+        explanation: "Мұғалжар ақбасы — тек Мұғалжар тауларының тастақты беткейлерінде өсетін I санатты сирек эндемик."
+      },
+      {
+        q: "Қазақстан Республикасының Қылмыстық кодексінің қай бабы бойынша Қызыл кітапқа енген сирек өсімдіктерді табиғи ортадан қазып алуға заңмен тыйым салынған?",
+        options: ["188-бап", "339-бап", "250-бап", "105-бап"],
+        answer: 1,
+        explanation: "ҚР ҚК 339-бабы сирек кездесетін және құрып кету қаупі төнген өсімдіктер мен жануарларды заңсыз пайдалану мен жоюға қатаң тыйым салады."
+      },
+      {
+        q: "Ақтолағай сияқты борлы-әктасты үстірттерде өсетін, күміс-ақ киіздей түкті жапырақтары бар II санатты өсімдікті табыңыз:",
+        options: ["Ақ тұңғиық (Nymphaea alba)", "Троцкий түймедағы (Anthemis trotzkiana)", "Қара қандыағаш (Alnus glutinosa)", "Телпек сүйсін (Orchis militaris)"],
+        answer: 1,
+        explanation: "Троцкий түймедағы — борлы таулар биомына бейімделген II санатты сирек өсімдік."
+      },
+      {
+        q: "Кебіс тәрізді ашық сары ерінді гүлі бар, тұқымы тек микоризалы саңырауқұлақтармен селбесіп өнетін I санатты орхидея:",
+        options: ["Нағыз шолпаншаш (Cypripedium calceolus)", "Көктем жанаргүлі (Adonis vernalis)", "Индер шырышы (Eremurus inderiensis)", "Бор таспасы (Astragalus cretaceus)"],
+        answer: 0,
+        explanation: "Нағыз шолпаншаш (Венерин башмачок) — Қызыл кітаптың I санатына енген, өте күрделі симбиозбен өсетін орхидея."
+      },
+      {
+        q: "Ақтөбе облысы қай ағаш түрінің табиғи таралу аймағының оңтүстік-шығыс шекарасы болып саналады?",
+        options: ["Борлы реликті қарағай", "Реликті кәдімгі емен (Quercus robur)", "Қара қандыағаш", "Сібір балқарағайы"],
+        answer: 1,
+        explanation: "Ақтөбе облысы (Ойыл, Қобда, Елек аңғарлары) кәдімгі еменнің табиғи таралуының оңтүстік-шығыс шекарасы саналады."
+      },
+      {
+        q: "Ландшафттық жобалауда 3-қабатты (ярусты) отырғызу схемасында төменгі жамылғы (5–25 см) қабатына қай өсімдік сәйкес келеді?",
+        options: ["Индер шырышы (80–140 см)", "Реликті кәдімгі емен (12–25 м)", "Шренк қызғалдағы (15–30 см)", "Қауырсынды боз (50–85 см)"],
+        answer: 2,
+        explanation: "Биіктігі 15–30 см болатын Шренк қызғалдағы көктемгі төменгі (3-қабат) эфемероид ретінде қолданылады."
+      },
+      {
+        q: "Кептірілген кезде де жарқын қызғылт-сары түсін жоғалтпайтын, құмды массивтерде өсетін III санатты өсімдік:",
+        options: ["Құмды салаубас / Мәңгігүл (Helichrysum arenarium)", "Қара қандыағаш (Alnus glutinosa)", "Сары тұңғиық (Nuphar lutea)", "Ашық құндызшөп (Pulsatilla patens)"],
+        answer: 0,
+        explanation: "Құмды салаубас (Цмин песчаный) — құмды топырақта өсетін, гүлшоғыры кепкенде түсін сақтайтын түр."
+      },
+      {
+        q: "Гүлдеуі сәуір айынан басталатын ерте көктемгі эфемероидты өсімдіктер жұбын көрсетіңіз:",
+        options: ["Михельсон кермегі және Бор жусаны", "Қосгүлді қызғалдақ және Ашық құндызшөп", "Ақ тұңғиық және Қатпарлы гладиолус", "Бор сылдыршөбі және Исет қотыроты"],
+        answer: 1,
+        explanation: "Қосгүлді қызғалдақ (Tulipa biflora) пен Ашық құндызшөп (Pulsatilla patens) сәуір айында алғашқылардың бірі болып гүлдейді."
+      },
+      {
+        q: "Жіңішке жіп тәрізді тілімделген шілтерлі жапырақтары мен қою алқызыл гүлі бар II санатты дала өсімдігі:",
+        options: ["Дала сәлдегүлі (Paeonia tenuifolia)", "Троцкий түймедағы (Anthemis trotzkiana)", "Бор сүттігені (Euphorbia sclerocyathium)", "Сары тұңғиық (Nuphar lutea)"],
+        answer: 0,
+        explanation: "Дала сәлдегүлі (Пион тонколистный) жіңішке тілімделген жапырақтарымен ерекшеленеді."
+      },
+      {
+        q: "Био-тоғандар мен сәулеттік су айдындарының бетінде қалқып өсетін II санатты су өсімдігі қайсысы?",
+        options: ["Ақ тұңғиық (Nymphaea alba)", "Бор таспасы (Astragalus cretaceus)", "Залесский бозы (Stipa zalesskii)", "Еділ жанаргүлі (Adonis volgensis)"],
+        answer: 0,
+        explanation: "Ақ тұңғиық (Кувшинка белая) — су бетінде қалқымалы жапырақтары бар II санатты су өсімдігі."
+      },
+      {
+        q: "Шілде–Тамыз айларында күлгін-көк шілтерлі бұлт тәрізді гүлшоғыр түзетін, құмды-тұзды топыраққа төзімді түр:",
+        options: ["Михельсон кермегі (Limonium michelsonii)", "Биберштейн қызғалдағы (Tulipa biebersteiniana)", "Қара қандыағаш (Alnus glutinosa)", "Көктем жанаргүлі (Adonis vernalis)"],
+        answer: 0,
+        explanation: "Михельсон кермегі жаздың екінші жартысында (шілде–тамыз) гүлдеп, ландшафтқа күлгін реңк береді."
+      },
+      {
+        q: "Түнде хош иіс бөлетін, 5 терең тілімделген ақшыл күлтелі борлы таулар эндемигі қалай аталады?",
+        options: ["Бор сылдыршөбі (Silene cretacea)", "Қауырсынды боз (Stipa pennata)", "Индер шырышы (Eremurus inderiensis)", "Телпек сүйсін (Orchis militaris)"],
+        answer: 0,
+        explanation: "Бор сылдыршөбі (Смолёвка меловая) борлы беткейлерде жастықша түзіп өседі және түнде хош иіс шығарады."
+      },
+      {
+        q: "Бұршақ тұқымдасына жататын, тамыр түйнектері арқылы борлы топырақты азотпен байытатын III санатты өсімдік:",
+        options: ["Бор таспасы / Түйесіңір (Astragalus cretaceus)", "Қатпарлы гладиолус (Gladiolus imbricatus)", "Сары тұңғиық (Nuphar lutea)", "Бор сүттігені (Euphorbia sclerocyathium)"],
+        answer: 0,
+        explanation: "Бор таспасы (Астрагал меловой) бұршақ тұқымдасы ретінде топырақ құнарлылығын арттырады."
+      },
+      {
+        q: "Ұзындығы 30 см-ге дейін жететін күміс-ақ қауырсынды қылқандары желмен тербеліп, дала ландшафтына динамика беретін түр:",
+        options: ["Қауырсынды боз (Stipa pennata)", "Бор жусаны (Artemisia salsoloides)", "Кәдімгі таушымылдық (Paeonia anomala)", "Ақ тұңғиық (Nymphaea alba)"],
+        answer: 0,
+        explanation: "Қауырсынды боз — табиғи дала стиліндегі бақтарда қозғалыс пен текстура жасайтын басты астық тұқымдас."
+      },
+      {
+        q: "Шренк қызғалдағы тұқымнан өсірілген жағдайда табиғатта неше жылдан кейін алғаш рет гүлдейді?",
+        options: ["1–2 жылда", "5–7 жылда", "15–20 жылда", "Сол жылы күзде"],
+        answer: 1,
+        explanation: "Шренк қызғалдағы тұқым арқылы өте баяу көбейеді және пиязшығы жетіліп, 5–7 жылда ғана гүлдейді."
+      },
+      {
+        q: "Құмды массивтерде өсетін, биіктігі 80–140 см-ге жететін тік цилиндр гүлшоғырлы 1-қабат акцент өсімдігі:",
+        options: ["Индер шырышы (Eremurus inderiensis)", "Еділ жанаргүлі (Adonis volgensis)", "Қосгүлді қызғалдақ (Tulipa biflora)", "Троцкий түймедағы (Anthemis trotzkiana)"],
+        answer: 0,
+        explanation: "Индер шырышы (Сары лапыз) 140 см-ге дейін өсіп, ландшафтта тік сәулеттік ритм қалыптастырады."
+      },
+      {
+        q: "Крем-сары түсті шар тәрізді хош иісті себетгүлдері көбелектер мен араларды тартатын борлы биом өсімдігі:",
+        options: ["Исет қотыроты / Скабиоза (Scabiosa isetensis)", "Қара қандыағаш (Alnus glutinosa)", "Нағыз шолпаншаш (Cypripedium calceolus)", "Борлы реликті қарағай"],
+        answer: 0,
+        explanation: "Исет қотыроты маусым–тамыз айларында гүлдеп, тозаңдандырушы жәндіктерді тартады."
+      },
+      {
+        q: "Қылыш тәрізді тік жапырақтары мен бір жақты масаққа орналасқан қанық күлгін-қызыл гүлдері бар ылғал сүйгіш түр:",
+        options: ["Қатпарлы гладиолус (Gladiolus imbricatus)", "Бор сиякөгі (Linaria cretacea)", "Құмды салаубас (Helichrysum arenarium)", "Бор жусаны (Artemisia salsoloides)"],
+        answer: 0,
+        explanation: "Қатпарлы гладиолус (Шпажник черепитчатый) ылғалды шалғындар мен өзен аңғарларында өседі."
+      },
+      {
+        q: "Борлы-әктасты беткей рокарийін жобалағанда дренаж қабаты ретінде қандай қоспаны қолдану ұсынылады?",
+        options: ["Шымтезек пен қара топырақ (1:1)", "Ұсақталған бор тасы мен өзен құмы (3:1)", "Тек таза саз балшық", "Ағаш үгіндісі мен көң"],
+        answer: 1,
+        explanation: "Борлы өсімдіктер (бор сиякөгі, бор сүттігені) үшін ұсақталған бор тасы мен өзен құмынан (3:1) тұратын сілтілі дренаж қажет."
+      },
+      {
+        q: "Ақтөбе облысының Қызыл кітап өсімдіктерін көгалдандыруда пайдаланудың басты экологиялық қағидасы қандай?",
+        options: ["Даладан пиязшықтарын күзде қазып әкелу", "Тек арнайы ботаникалық питомниктерде көбейтілген сертификатталған көшеттерді қолдану", "Тұқымын табиғи қорықтардан жинау", "Кез келген аулаға рұқсатсыз егу"],
+        answer: 1,
+        explanation: "Табиғи популяцияға зиян келтірмеу үшін ландшафтта тек ботаникалық питомниктерде көбейтілген сертификатталған көшеттер ғана қолданылады."
+      }
+    ];
+
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+    let userQuizHistory = [];
+
+    function renderQuizQuestion() {
+      const qObj = QUIZ_QUESTIONS[quizIndex];
+      const qText = document.getElementById('quiz-question-text');
+      const optsContainer = document.getElementById('quiz-options');
+      const feedbackEl = document.getElementById('quiz-feedback');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      const currentEl = document.getElementById('quiz-current');
+      const scoreEl = document.getElementById('quiz-score');
+      const barEl = document.getElementById('quiz-progress-bar');
+
+      if (!qObj || !qText || !optsContainer) return;
+
+      quizAnswered = false;
+      currentEl.textContent = quizIndex + 1;
+      scoreEl.textContent = quizScore;
+      barEl.style.width = `${((quizIndex + 1) / QUIZ_QUESTIONS.length) * 100}%`;
+
+      qText.textContent = `${quizIndex + 1}. ${qObj.q}`;
+      feedbackEl.classList.add('hidden');
+      nextBtn.classList.add('hidden');
+
+      const letters = ['A', 'B', 'C', 'D'];
+      optsContainer.innerHTML = qObj.options.map((opt, idx) => `
+        <button type="button" onclick="submitQuizAnswer(${idx})" class="quiz-opt-btn w-full text-left p-4 rounded-2xl bg-obsidian/70 hover:bg-velvetLight border border-brass/25 hover:border-terracotta text-sm text-parchment font-medium transition-all flex items-center gap-3.5">
+          <span class="w-7 h-7 rounded-lg bg-velvet border border-brass/30 text-brass font-bold text-xs flex items-center justify-center shrink-0">${letters[idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+    }
+
+    function submitQuizAnswer(selectedIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const qObj = QUIZ_QUESTIONS[quizIndex];
+      const isCorrect = selectedIdx === qObj.answer;
+      if (isCorrect) quizScore++;
+
+      userQuizHistory.push({
+        q: qObj.q,
+        chosen: qObj.options[selectedIdx],
+        correct: qObj.options[qObj.answer],
+        isCorrect
+      });
+
+      document.getElementById('quiz-score').textContent = quizScore;
+
+      const buttons = document.querySelectorAll('.quiz-opt-btn');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove('hover:bg-velvetLight', 'hover:border-terracotta');
+        if (idx === qObj.answer) {
+          btn.classList.remove('bg-obsidian/70', 'border-brass/25');
+          btn.classList.add('bg-emerald-900/60', 'border-emerald-400', 'text-emerald-100');
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.remove('bg-obsidian/70', 'border-brass/25');
+          btn.classList.add('bg-red-950/70', 'border-red-400', 'text-red-100');
+        } else {
+          btn.classList.add('opacity-55');
+        }
+      });
+
+      const feedbackEl = document.getElementById('quiz-feedback');
+      feedbackEl.classList.remove('hidden', 'bg-emerald-950/60', 'border-emerald-500/40', 'text-emerald-200', 'bg-red-950/60', 'border-red-500/40', 'text-red-200');
+      if (isCorrect) {
+        feedbackEl.classList.add('bg-emerald-950/60', 'border-emerald-500/40', 'text-emerald-200');
+        feedbackEl.innerHTML = `<strong>✓ Дұрыс жауап!</strong> ${qObj.explanation}`;
+      } else {
+        feedbackEl.classList.add('bg-red-950/60', 'border-red-500/40', 'text-red-200');
+        feedbackEl.innerHTML = `<strong>✕ Қате жауап.</strong> ${qObj.explanation}`;
+      }
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.classList.remove('hidden');
+      const span = nextBtn.querySelector('span');
+      if (span) {
+        span.textContent = quizIndex === QUIZ_QUESTIONS.length - 1 ? 'Нәтижені көру →' : 'Келесі сұрақ →';
+      }
+    }
+
+    function nextQuizQuestion() {
+      if (quizIndex < QUIZ_QUESTIONS.length - 1) {
+        quizIndex++;
+        renderQuizQuestion();
+      } else {
+        showQuizResults();
+      }
+    }
+
+    function showQuizResults() {
+      document.getElementById('quiz-body').classList.add('hidden');
+      const resultEl = document.getElementById('quiz-result');
+      resultEl.classList.remove('hidden');
+
+      document.getElementById('final-score-circle').textContent = `${quizScore}/20`;
+
+      const rankTitle = document.getElementById('quiz-rank-title');
+      const rankDesc = document.getElementById('quiz-rank-desc');
+      if (quizScore >= 17) {
+        rankTitle.textContent = "Ақтөбе Флорасының Бас Ботанигі";
+        rankDesc.textContent = "Тамаша нәтиже! Сіз Қызыл кітап өсімдіктерін, олардың сиректік санаттарын және экологиялық ландшафт сәулетін кәсіби деңгейде меңгердіңіз.";
+      } else if (quizScore >= 12) {
+        rankTitle.textContent = "Дала Экожүйесінің Зерттеушісі";
+        rankDesc.textContent = "Жақсы көрсеткіш! Сіз өңірдің сирек өсімдіктері мен биомдарын жақсы білесіз. Біліміңізді одан әрі шыңдай түсіңіз.";
+      } else {
+        rankTitle.textContent = "Жас Табиғат Қорғаушы";
+        rankDesc.textContent = "Бастамасы жақсы! Жоғарыдағы 30 өсімдік атласы мен гүлдеу күнтізбесін шолып шығып, тестті қайта тапсырып көріңіз.";
+      }
+
+      const summaryEl = document.getElementById('quiz-review-summary');
+      summaryEl.innerHTML = userQuizHistory.map((item, idx) => `
+        <div class="p-2.5 rounded-xl border ${item.isCorrect ? 'border-emerald-500/25 bg-emerald-950/25' : 'border-red-500/25 bg-red-950/25'}">
+          <div class="font-semibold text-parchment">${idx + 1}. ${item.q}</div>
+          <div class="mt-1 ${item.isCorrect ? 'text-emerald-300' : 'text-red-300'}">
+            ${item.isCorrect ? '✓ Сіздің жауабыңыз: ' + item.chosen : '✕ Сіздің жауабыңыз: ' + item.chosen + ' • Дұрысы: ' + item.correct}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function restartQuiz() {
+      quizIndex = 0;
+      quizScore = 0;
+      quizAnswered = false;
+      userQuizHistory = [];
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-body').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    // =========================================================================
+    // 13. INITIALIZE ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      const regionSelect = document.getElementById('expedition-region');
+      if (regionSelect) regionSelect.value = userRegion;
+      updateRegion(userRegion);
+      setPersona(userPersona);
+      renderCatalog();
+      renderConstructorResult();
+      renderCalendar();
+      renderQuizQuestion();
+      renderGardenDrawer();
+      updatePersonalizationStats();
+    });
+  </script>
+</body>
+</html>
